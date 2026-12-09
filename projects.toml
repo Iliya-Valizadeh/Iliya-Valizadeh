@@ -249,6 +249,112 @@ decimals = 0
 
 
 [[project]]
+repo = "pillar3-pd-backtest"
+metrics_file = "reports/backtest_summary.json"
+what = """
+Tests the default rates that five big Canadian banks predicted for each group of retail
+borrowers against the defaults they later reported, using public Pillar 3 table CR9.
+"""
+finding = """
+Many bands look too optimistic, yet most portfolios had fewer defaults than predicted
+overall. The red bands sit inside portfolios that are conservative in total. It does
+not rank the banks.
+"""
+headline = """
+Fiscal 2025, {{ pillar3_pd_backtest.bands }} retail PD bands tested: {{ pillar3_pd_backtest.red }} red and
+{{ pillar3_pd_backtest.amber }} amber, against about {{ pillar3_pd_backtest.expected }} expected by chance if every
+PD were right. Defaults are not independent, so the chance count is really higher.
+In {{ pillar3_pd_backtest.fewer }} of {{ pillar3_pd_backtest.portfolios }} portfolios, defaults came in below the PDs
+"""
+
+[[project.number]]
+id = "pillar3_pd_backtest.bands"
+path = "overall.1.bands_tested"
+row = "Retail PD bands tested, fiscal 2025"
+decimals = 0
+
+[[project.number]]
+id = "pillar3_pd_backtest.red"
+path = "overall.1.red"
+row = "Red bands, fiscal 2025"
+decimals = 0
+
+[[project.number]]
+id = "pillar3_pd_backtest.amber"
+path = "overall.1.amber"
+row = "Amber bands, fiscal 2025"
+decimals = 0
+
+[[project.number]]
+id = "pillar3_pd_backtest.expected"
+path = "overall.1.expected_amber_or_red_if_pd_right"
+row = "Amber or red bands expected by chance if every PD were right, fiscal 2025"
+decimals = 1
+
+[[project.number]]
+id = "pillar3_pd_backtest.portfolios"
+path = "overall.1.portfolios"
+row = "Retail portfolios with at least one tested band, fiscal 2025"
+decimals = 0
+
+[[project.number]]
+id = "pillar3_pd_backtest.fewer"
+path = "overall.1.portfolios_fewer_defaults_than_pd"
+row = "Portfolios with fewer defaults than the PDs predicted, fiscal 2025"
+decimals = 0
+
+
+[[project]]
+repo = "loan-vintage-monitor"
+metrics_file = "reports/metrics.json"
+what = """
+Trains a scorecard and a LightGBM model on LendingClub loans issued up to 2012, tests
+them on loans from 2014 and 2015, and tracks how the scores and the loans drift each
+quarter.
+"""
+finding = """
+LightGBM looked better in time and no better out of time. ROC-AUC and the score drift
+stayed calm, but the calibration slipped, so those two would not have raised an alarm.
+"""
+headline = """
+Out of time, ROC-AUC is {{ loan_vintage_monitor.scorecard_oot }} for the scorecard and
+{{ loan_vintage_monitor.lightgbm_oot }} for LightGBM, against {{ loan_vintage_monitor.scorecard_in }} and
+{{ loan_vintage_monitor.lightgbm_in }} in time. The gap between the models tops out at
+{{ loan_vintage_monitor.gap_hi }}, below the bar my plan set for using LightGBM
+"""
+
+[[project.number]]
+id = "loan_vintage_monitor.scorecard_oot"
+path = "roc_auc.out_of_time.scorecard"
+row = "[ROC-AUC](docs/glossary.md#roc-auc) in time and out of time, scorecard and LightGBM"
+decimals = 3
+
+[[project.number]]
+id = "loan_vintage_monitor.lightgbm_oot"
+path = "roc_auc.out_of_time.lightgbm"
+row = "[ROC-AUC](docs/glossary.md#roc-auc) in time and out of time, scorecard and LightGBM"
+decimals = 3
+
+[[project.number]]
+id = "loan_vintage_monitor.scorecard_in"
+path = "roc_auc.in_time.scorecard"
+row = "[ROC-AUC](docs/glossary.md#roc-auc) in time and out of time, scorecard and LightGBM"
+decimals = 3
+
+[[project.number]]
+id = "loan_vintage_monitor.lightgbm_in"
+path = "roc_auc.in_time.lightgbm"
+row = "[ROC-AUC](docs/glossary.md#roc-auc) in time and out of time, scorecard and LightGBM"
+decimals = 3
+
+[[project.number]]
+id = "loan_vintage_monitor.gap_hi"
+path = "roc_auc.gap_lightgbm_minus_scorecard_ci.hi"
+row = "Upper end of the paired gap interval (LightGBM minus scorecard)"
+decimals = 4
+
+
+[[project]]
 repo = "second-look"
 metrics_file = "reports/metrics.json"
 what = """
@@ -353,3 +459,4 @@ id = "household_credit_stress.gap_hi"
 path = "model.h1.gap_bp.ci_high"
 row = "arx minus AR(1) test MAE gap, 1 month ahead (95% interval)"
 decimals = 2
+
