@@ -1,5 +1,8 @@
 {
-  "bank-filings-rag": "01cad16af667541c7ce36e6a7f5ce61dd894b228",
-  "credit-risk-scorecard": "394bb6bfa6e0d43615596a5299e50446d9cae0bb",
+  "bank-filings-rag": "df3968770af4aa58b01a66428721bc714e1c09c8",
+  "bank-var-backtest": "fc26069e87f12def2b1bb179f23d24c69d7dd8d1",
+  "credit-risk-scorecard": "1bbbe19916034ec861d8937163a9bf368a69d874",
+  "household-credit-stress": "0dbfbe068ce52e0dbe7c2c78a2090f4893da3528",
+  "nyc-rideshare-congestion": "d6da0151ac460ec00804722d441d2d0e098a821d",
   "second-look": "a70bb9fbde3aaa4f8e4936eb4f1ebe739067e4cc"
 }

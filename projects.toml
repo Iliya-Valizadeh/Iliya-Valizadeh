@@ -24,17 +24,20 @@ A model that ranks loan applicants by the risk that they miss payments, then tur
 that score into a probability. It uses the public Home Credit data from Kaggle.
 """
 finding = """
-The class weighting I chose made the raw probabilities far too high. Calibrating on
-held-out data fixed them and left the ranking almost the same. Taking gender out of
-the model narrowed the gap in declines between men and women, but did not close it,
-because other inputs still carry gender.
+I weighted the rare class, and the raw probabilities came out far too high. A check
+without the weighting shows it barely moved the ranking, and that model was already
+calibrated, so the weighting was not needed. Taking gender out of the model narrowed
+the gap in declines between men and women but did not close it, because other inputs
+still carry gender.
 """
 headline = """
 How well it ranks risky applicants above safe ones
 ([ROC-AUC](https://github.com/Iliya-Valizadeh/credit-risk-scorecard/blob/main/docs/glossary.md#roc-auc)):
 {{ credit_risk_scorecard.lightgbm_roc_auc }} (interval
 {{ credit_risk_scorecard.lightgbm_roc_auc_lo }} to {{ credit_risk_scorecard.lightgbm_roc_auc_hi }}),
-against {{ credit_risk_scorecard.logreg_roc_auc }} for a logistic regression baseline
+against {{ credit_risk_scorecard.logreg_roc_auc }} for a logistic regression baseline.
+Trained without class weighting, the raw LightGBM is already calibrated
+(Brier score {{ credit_risk_scorecard.unweighted_brier }})
 """
 
 [[project.number]]
@@ -61,6 +64,75 @@ path = "models.logreg.roc_auc"
 row = "[ROC-AUC](docs/glossary.md#roc-auc) and [PR-AUC](docs/glossary.md#pr-auc) by model, with 95% intervals"
 decimals = 3
 
+[[project.number]]
+id = "credit_risk_scorecard.unweighted_brier"
+path = "unweighted.lightgbm.brier"
+row = "LightGBM without class weighting (ROC-AUC, PR-AUC, mean PD, Brier, [ECE](docs/glossary.md#ece); raw, then isotonic)"
+decimals = 4
+file = "reports/weighting_check.json"
+
+
+[[project]]
+repo = "nyc-rideshare-congestion"
+metrics_file = "reports/extended.json"
+what = """
+Asks whether New York's congestion toll, which began on January 5, 2025, changed Uber
+and Lyft trips into lower Manhattan, compared with trips into other zones. It runs a
+tested pipeline over the public NYC TLC trip data.
+"""
+finding = """
+The same comparison already showed a fall in 2024, before any toll, so trips into the
+zone were slipping already. Taking that slide out leaves a small fall that the data
+cannot tell from no change.
+"""
+headline = """
+Trips into the zone fell {{ nyc_rideshare_congestion.yoy_fall }} more than into the comparison zones in 2025,
+but {{ nyc_rideshare_congestion.placebo_fall }} in 2024, with no toll. With that earlier slide taken out, the fall
+is {{ nyc_rideshare_congestion.triple_fall }} (95% interval {{ nyc_rideshare_congestion.triple_lo }} lower to
+{{ nyc_rideshare_congestion.triple_hi }} higher)
+"""
+
+[[project.number]]
+id = "nyc_rideshare_congestion.yoy_fall"
+path = "year_over_year.outcomes.trips_per_day_both_platforms.effect"
+row = "Part 3, 2025 against 2024: change in trips into the zone against comparison zones, wider 95% interval"
+decimals = 1
+percent = true
+absolute = true
+
+[[project.number]]
+id = "nyc_rideshare_congestion.placebo_fall"
+path = "check_one_year_earlier.outcomes.trips_per_day_both_platforms.effect"
+row = "Part 3, check a year earlier, 2024 against 2023, wider interval"
+decimals = 1
+percent = true
+absolute = true
+
+[[project.number]]
+id = "nyc_rideshare_congestion.triple_fall"
+path = "triple_difference.trips_per_day_both_platforms.as_percent"
+row = "Part 3, triple difference as a percent, interval by zone (the wider)"
+decimals = 1
+percent = true
+absolute = true
+
+[[project.number]]
+id = "nyc_rideshare_congestion.triple_lo"
+path = "triple_difference.trips_per_day_both_platforms.interval_zone_as_percent.0"
+row = "Part 3, triple difference as a percent, interval by zone (the wider)"
+decimals = 1
+percent = true
+absolute = true
+
+[[project.number]]
+id = "nyc_rideshare_congestion.triple_hi"
+path = "triple_difference.trips_per_day_both_platforms.interval_zone_as_percent.1"
+row = "Part 3, triple difference as a percent, interval by zone (the wider)"
+decimals = 1
+percent = true
+absolute = true
+
+
 [[project]]
 repo = "bank-filings-rag"
 metrics_file = "reports/metrics.json"
@@ -77,47 +149,41 @@ headline = """
 How often the right page is in the top five
 ([hit@5](https://github.com/Iliya-Valizadeh/bank-filings-rag/blob/main/docs/glossary.md#hit5)):
 {{ bank_filings_rag.hit5 }} ({{ bank_filings_rag.interval_level }} interval {{ bank_filings_rag.hit5_lo }} to
-{{ bank_filings_rag.hit5_hi }}) on {{ bank_filings_rag.n_verified }} hand-checked
-questions, against {{ bank_filings_rag.baseline_hit5 }}
-({{ bank_filings_rag.baseline_hit5_lo }} to {{ bank_filings_rag.baseline_hit5_hi }})
-for fixed-size chunks. The intervals overlap, so no setup clearly wins yet
+{{ bank_filings_rag.hit5_hi }}) on {{ bank_filings_rag.n_all }} questions, against
+{{ bank_filings_rag.baseline_hit5 }} for fixed-size chunks. An exact test gives
+p = {{ bank_filings_rag.p_value }}, so this is not conclusive. I checked
+{{ bank_filings_rag.n_verified }} of the questions by hand, and a script checked the rest
 """
 
 [[project.number]]
 id = "bank_filings_rag.hit5"
 path = "headline.model.value"
-row = "Headline [hit@5](docs/glossary.md#hit5), whole pages + hybrid, 12 questions, with its 95% interval"
+row = "Headline [hit@5](docs/glossary.md#hit5), whole pages + hybrid, all 30 questions, with its 95% interval"
 decimals = 2
 
 [[project.number]]
 id = "bank_filings_rag.hit5_lo"
 path = "headline.model.ci_low"
-row = "Headline [hit@5](docs/glossary.md#hit5), whole pages + hybrid, 12 questions, with its 95% interval"
+row = "Headline [hit@5](docs/glossary.md#hit5), whole pages + hybrid, all 30 questions, with its 95% interval"
 decimals = 2
 
 [[project.number]]
 id = "bank_filings_rag.hit5_hi"
 path = "headline.model.ci_high"
-row = "Headline [hit@5](docs/glossary.md#hit5), whole pages + hybrid, 12 questions, with its 95% interval"
+row = "Headline [hit@5](docs/glossary.md#hit5), whole pages + hybrid, all 30 questions, with its 95% interval"
 decimals = 2
 
 [[project.number]]
 id = "bank_filings_rag.baseline_hit5"
 path = "headline.baseline.value"
-row = "[Baseline](docs/glossary.md#baseline) hit@5, fixed chunks + dense, 12 questions, with its 95% interval"
+row = "[Baseline](docs/glossary.md#baseline) hit@5, fixed chunks + dense, all 30 questions, with its 95% interval"
 decimals = 2
 
 [[project.number]]
-id = "bank_filings_rag.baseline_hit5_lo"
-path = "headline.baseline.ci_low"
-row = "[Baseline](docs/glossary.md#baseline) hit@5, fixed chunks + dense, 12 questions, with its 95% interval"
-decimals = 2
-
-[[project.number]]
-id = "bank_filings_rag.baseline_hit5_hi"
-path = "headline.baseline.ci_high"
-row = "[Baseline](docs/glossary.md#baseline) hit@5, fixed chunks + dense, 12 questions, with its 95% interval"
-decimals = 2
+id = "bank_filings_rag.p_value"
+path = "headline.paired_gap.p_value"
+row = "[Exact test](docs/glossary.md#exact-test) (McNemar) two-sided p-value for that gap, all 30 questions"
+decimals = 3
 
 [[project.number]]
 id = "bank_filings_rag.interval_level"
@@ -127,10 +193,60 @@ decimals = 0
 percent = true
 
 [[project.number]]
+id = "bank_filings_rag.n_all"
+path = "n_questions.all"
+row = "Questions in the [answer key](docs/glossary.md#answer-key)"
+decimals = 0
+
+[[project.number]]
 id = "bank_filings_rag.n_verified"
 path = "n_questions.verified"
 row = "Hand-checked questions"
 decimals = 0
+
+
+[[project]]
+repo = "bank-var-backtest"
+metrics_file = "reports/metrics.json"
+what = """
+Daily value at risk for six Canadian bank stocks, with and without a Canada bond,
+tested against the losses that followed. Four models, 2012 to 2026.
+"""
+finding = """
+The simple normal model breaks its own limit far more often than it should. A
+GARCH-filtered model avoids bunched misses and red-zone windows, but its miss count
+is still above what a 99% VaR allows.
+"""
+headline = """
+Over the whole test period, a 99% VaR should be exceeded about {{ bank_var_backtest.expected }} times.
+For the bank stocks, historical simulation was exceeded {{ bank_var_backtest.hs250 }} times, a normal model
+{{ bank_var_backtest.normal250 }}, and a GARCH-filtered model {{ bank_var_backtest.fhs500 }}
+"""
+
+[[project.number]]
+id = "bank_var_backtest.expected"
+path = "backtest.books.banks.models.hs250.expected"
+row = "Exceptions expected at 99%"
+decimals = 1
+
+[[project.number]]
+id = "bank_var_backtest.hs250"
+path = "backtest.books.banks.models.hs250.exceptions"
+row = "Banks, historical 250"
+decimals = 0
+
+[[project.number]]
+id = "bank_var_backtest.normal250"
+path = "backtest.books.banks.models.normal250.exceptions"
+row = "Banks, normal 250"
+decimals = 0
+
+[[project.number]]
+id = "bank_var_backtest.fhs500"
+path = "backtest.books.banks.models.fhs500.exceptions"
+row = "Banks, GARCH filtered 500"
+decimals = 0
+
 
 [[project]]
 repo = "second-look"
@@ -191,26 +307,49 @@ decimals = 4
 synthetic = true
 
 [[project]]
-repo = "ds-project-standard"
-metrics = false
+repo = "household-credit-stress"
+metrics_file = "reports/metrics.json"
 what = """
-A Copier template that gives each new data science repo the same docs, tests and CI
-checks. A build stops when a number has no source, a page is hard to read, or a link
-is broken.
+Reads Canadian mortgage rates, jobless rates and mortgage arrears by region, forecasts
+next month's arrears, and grades its own forecasts in public once the real numbers
+come out. It refreshes every week.
 """
 finding = """
-It scores itself zero overall on the ML Test Score, a published checklist of how ready
-a system is for real use. The score page says why.
+The model does not beat the simplest baseline. Its shortfall sits mainly in March 2020
+to December 2021, when payment deferrals held arrears down.
+"""
+headline = """
+One month ahead, the model's test error is {{ household_credit_stress.arx_mae }} basis points against
+{{ household_credit_stress.ar1_mae }} for the AR(1) baseline. The gap is {{ household_credit_stress.gap }}
+(interval {{ household_credit_stress.gap_lo }} to {{ household_credit_stress.gap_hi }}), so there is no clear difference
 """
 
-[[project]]
-repo = ".github"
-metrics = false
-what = """
-Shared issue forms, a pull request checklist and a security policy. GitHub uses them
-for any repo of mine that has no copy of its own.
-"""
-finding = """
-GitHub does not share a license from this repo the way it shares the forms, so each
-repo keeps its own license file.
-"""
+[[project.number]]
+id = "household_credit_stress.arx_mae"
+path = "baselines.arx.h1.test.mae_bp.value"
+row = "arx model (ADR 0003) test MAE, 1 month ahead"
+decimals = 2
+
+[[project.number]]
+id = "household_credit_stress.ar1_mae"
+path = "baselines.ar1.h1.test.mae_bp.value"
+row = "Best [baseline](docs/glossary.md#baseline) (AR(1)) test MAE, 1 month ahead"
+decimals = 2
+
+[[project.number]]
+id = "household_credit_stress.gap"
+path = "model.h1.gap_bp.value"
+row = "arx minus AR(1) test MAE gap, 1 month ahead (95% interval)"
+decimals = 2
+
+[[project.number]]
+id = "household_credit_stress.gap_lo"
+path = "model.h1.gap_bp.ci_low"
+row = "arx minus AR(1) test MAE gap, 1 month ahead (95% interval)"
+decimals = 2
+
+[[project.number]]
+id = "household_credit_stress.gap_hi"
+path = "model.h1.gap_bp.ci_high"
+row = "arx minus AR(1) test MAE gap, 1 month ahead (95% interval)"
+decimals = 2

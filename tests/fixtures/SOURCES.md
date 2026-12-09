@@ -5,9 +5,11 @@ exact copy of that repo's file at the commit named here, on its `main` branch. T
 refresh a fixture, copy the file again from a newer commit and update the commit
 here; nothing else in the tests needs to change unless the file's shape changed too.
 
-- `credit-risk-scorecard` at `b9638595eb94b93c7fe4db22bb21b02a63ee22bf`: `reports/metrics.json` and `CLAIMS.md`
-- `bank-filings-rag` at `222548390393096b31dfd77963a46e7f404db62f`: `reports/metrics.json` and `CLAIMS.md`
-- `second-look` at `4a53ecf4e571e75b2d538ce76fb81f5d1a571e99`: `reports/metrics.json` and `CLAIMS.md`
+- `bank-filings-rag` at `df3968770af4aa58b01a66428721bc714e1c09c8`: `CLAIMS.md` `reports/metrics.json`
+- `household-credit-stress` at `0dbfbe068ce52e0dbe7c2c78a2090f4893da3528`: `CLAIMS.md` `reports/metrics.json`
+- `bank-var-backtest` at `fc26069e87f12def2b1bb179f23d24c69d7dd8d1`: `CLAIMS.md` `reports/metrics.json`
+- `nyc-rideshare-congestion` at `d6da0151ac460ec00804722d441d2d0e098a821d`: `CLAIMS.md` `reports/extended.json`
+- `second-look` at `a70bb9fbde3aaa4f8e4936eb4f1ebe739067e4cc`: `CLAIMS.md` `reports/metrics.json`
+- `credit-risk-scorecard` at `1bbbe19916034ec861d8937163a9bf368a69d874`: `CLAIMS.md` `reports/metrics.json` `reports/weighting_check.json`
 
-All three are used by `projects.toml`. `ds-project-standard` and `.github` have no
-fixture, because they have no `reports/metrics.json` and the renderer never reads them.
+All six are used by `projects.toml`.
