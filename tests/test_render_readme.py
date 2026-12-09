@@ -180,6 +180,8 @@ def test_parse_claims_table_on_real_fixtures() -> None:
         "nyc-rideshare-congestion",
         "bank-var-backtest",
         "household-credit-stress",
+        "pillar3-pd-backtest",
+        "loan-vintage-monitor",
     ):
         text = (FIXTURES / repo / "CLAIMS.md").read_text(encoding="utf-8")
         rows = rr.parse_claims_table(text)
@@ -224,11 +226,13 @@ def test_render_matches_committed_readme() -> None:
     assert rendered == committed
     assert sources == {
         "credit-risk-scorecard": "1bbbe19916034ec861d8937163a9bf368a69d874",
-        "nyc-rideshare-congestion": "d6da0151ac460ec00804722d441d2d0e098a821d",
+        "nyc-rideshare-congestion": "9a88bb4e8fb89779eea5d0efb8ef1703be7d5bee",
         "bank-filings-rag": "df3968770af4aa58b01a66428721bc714e1c09c8",
-        "bank-var-backtest": "fc26069e87f12def2b1bb179f23d24c69d7dd8d1",
-        "second-look": "a70bb9fbde3aaa4f8e4936eb4f1ebe739067e4cc",
-        "household-credit-stress": "0dbfbe068ce52e0dbe7c2c78a2090f4893da3528",
+        "bank-var-backtest": "cca4b0865fadb96c94d35afeccde7f7550ac09b3",
+        "second-look": "09792d4eb2516ff41600fc732f569edcba776729",
+        "household-credit-stress": "faa475e0143f38032c2479f9fedf56b7b3ea2b20",
+        "pillar3-pd-backtest": "7df678482c594aae6a6b609bcf0a23f61df339bd",
+        "loan-vintage-monitor": "c361773f8112b3b1547e12c74adeb8c2bc8bb3e0",
     }
 
 
