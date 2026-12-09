@@ -173,7 +173,14 @@ def test_parse_claims_table_ignores_non_claims_tables() -> None:
 
 
 def test_parse_claims_table_on_real_fixtures() -> None:
-    for repo in ("credit-risk-scorecard", "bank-filings-rag", "second-look"):
+    for repo in (
+        "credit-risk-scorecard",
+        "bank-filings-rag",
+        "second-look",
+        "nyc-rideshare-congestion",
+        "bank-var-backtest",
+        "household-credit-stress",
+    ):
         text = (FIXTURES / repo / "CLAIMS.md").read_text(encoding="utf-8")
         rows = rr.parse_claims_table(text)
         assert rows, f"{repo}: expected at least one claim row"
@@ -184,8 +191,8 @@ def test_parse_claims_table_on_real_fixtures() -> None:
 
 def test_offline_fetcher_reads_recorded_commits() -> None:
     fetcher = rr.OfflineFetcher(FIXTURES)
-    assert fetcher.commit("credit-risk-scorecard") == "b9638595eb94b93c7fe4db22bb21b02a63ee22bf"
-    assert fetcher.commit("bank-filings-rag") == "222548390393096b31dfd77963a46e7f404db62f"
+    assert fetcher.commit("credit-risk-scorecard") == "1bbbe19916034ec861d8937163a9bf368a69d874"
+    assert fetcher.commit("bank-filings-rag") == "df3968770af4aa58b01a66428721bc714e1c09c8"
 
 
 def test_offline_fetcher_unknown_repo() -> None:
@@ -216,31 +223,44 @@ def test_render_matches_committed_readme() -> None:
     committed = (ROOT / "README.md").read_text(encoding="utf-8")
     assert rendered == committed
     assert sources == {
-        "credit-risk-scorecard": "b9638595eb94b93c7fe4db22bb21b02a63ee22bf",
-        "bank-filings-rag": "222548390393096b31dfd77963a46e7f404db62f",
-        "second-look": "4a53ecf4e571e75b2d538ce76fb81f5d1a571e99",
+        "credit-risk-scorecard": "1bbbe19916034ec861d8937163a9bf368a69d874",
+        "nyc-rideshare-congestion": "d6da0151ac460ec00804722d441d2d0e098a821d",
+        "bank-filings-rag": "df3968770af4aa58b01a66428721bc714e1c09c8",
+        "bank-var-backtest": "fc26069e87f12def2b1bb179f23d24c69d7dd8d1",
+        "second-look": "a70bb9fbde3aaa4f8e4936eb4f1ebe739067e4cc",
+        "household-credit-stress": "0dbfbe068ce52e0dbe7c2c78a2090f4893da3528",
     }
 
 
 def test_render_skips_a_project_with_no_numbers() -> None:
-    """ds-project-standard and .github have no metrics.json, so a repo entry with an
-    empty number list must never be fetched (per ADR 0002: they get no number)."""
+    """A repo entry with an empty number list must never be fetched (per ADR 0002:
+    it gets no number)."""
 
     class ExplodingForNoMetricRepos(rr.OfflineFetcher):
         def commit(self, repo: str) -> str:
-            if repo in {"ds-project-standard", ".github"}:
+            if repo == "rules-only":
                 raise AssertionError("should never fetch a commit for a repo with no numbers")
             return super().commit(repo)
 
-    config = real_config()
-    assert {p.repo for p in config if not p.numbers} == {"ds-project-standard", ".github"}
+    extra = rr.ProjectConfig(
+        repo="rules-only", metrics_file="", numbers=(), what="Rules.", finding="None."
+    )
+    config = [*real_config(), extra]
     rendered, sources = rr.render(real_template(), config, ExplodingForNoMetricRepos(FIXTURES))
-    assert rendered == (ROOT / "README.md").read_text(encoding="utf-8")
-    assert "ds-project-standard" not in sources
-    assert ".github" not in sources
-    for repo in ("ds-project-standard", ".github"):
-        row = next(line for line in rendered.splitlines() if line.startswith(f"| [{repo}]"))
-        assert row.endswith(f"| {rr.NO_NUMBER_TEXT} |")
+    assert "rules-only" not in sources
+    row = next(line for line in rendered.splitlines() if line.startswith("| [rules-only]"))
+    assert row.endswith(f"| {rr.NO_NUMBER_TEXT} |")
+
+
+def test_a_number_may_come_from_another_file_and_be_shown_unsigned() -> None:
+    fetcher = rr.OfflineFetcher(FIXTURES)
+    commit = fetcher.commit("nyc-rideshare-congestion")
+    data = json.loads(fetcher.read("nyc-rideshare-congestion", commit, "reports/extended.json"))
+    node = data["triple_difference"]["trips_per_day_both_platforms"]
+    assert rr.json_value(node, "interval_zone_as_percent.0") < 0
+    assert rr.json_value(data, "triple_difference.trips_per_day_both_platforms.effect") < 0
+    with pytest.raises(rr.RenderError):
+        rr.json_value(node, "interval_zone_as_percent.5")
 
 
 def test_table_has_one_row_per_project_in_config_order() -> None:

@@ -2,17 +2,17 @@
 
 Data science that shows its work.
 
-I study Data Science (BSc) at York University in Toronto. I'm in my third year and I
-graduate in April 2028. I'm in York's co-op program and looking for a Winter 2027 co-op
-(4, 8 or 12 months) or a Summer 2027 internship in data engineering, data science or
-analytics.
+I study Data Science (BSc) at York University in Toronto, graduating April 2028. I am
+seeking a Winter 2027 internship, or a Summer 2027 internship or co-op, in data
+science, data engineering, or risk. Every repo below traces each reported number to
+code in CLAIMS.md and lists its limits plainly. Stack: Python, SQL, DuckDB, LightGBM,
+FAISS, pytest.
 
 ## Projects
 
-In the three data projects, every number traces back to the script that made it. Each
-of them also records its design choices and has a page on what is weak. The other two
-repos hold the template and the shared files that make this the default. A script
-fills in the numbers below from each repo's results, and only if its `CLAIMS.md` lists them.
+A script fills in the numbers below from each repo's results, and only if that repo's
+`CLAIMS.md` lists them. Each repo also records its design choices and has a page on
+what is weak.
 
 {{ project_table }}
 
@@ -24,11 +24,6 @@ fills in the numbers below from each repo's results, and only if its `CLAIMS.md`
   CI fails when a number in the docs has no row there ([the check](https://github.com/Iliya-Valizadeh/ds-project-standard/blob/main/tools/claims_check.py)).
 - I say what is weak before a reader finds it.
   Each data project ranks its limits by how much they could change the result ([example](https://github.com/Iliya-Valizadeh/second-look/blob/main/docs/whats_weak.md)).
-
-## Tools
-
-Python (pandas, NumPy, scikit-learn, LightGBM), SQL and PostgreSQL, sentence-transformers
-and FAISS, SHAP, matplotlib and seaborn, Tableau, Power BI, Git.
 
 ## Also
 
