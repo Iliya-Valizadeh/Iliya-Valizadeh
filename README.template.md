@@ -6,7 +6,7 @@ I study Data Science (BSc) at York University in Toronto, graduating April 2028.
 seeking a Winter 2027 internship, or a Summer 2027 internship or co-op, in data
 science, data engineering, or risk. Every repo below traces each reported number to
 code in CLAIMS.md and lists its limits plainly. Stack: Python, SQL, DuckDB, LightGBM,
-FAISS, pytest.
+PyTorch, PySpark and Delta Lake, FAISS, pytest.
 
 ## Projects
 
@@ -15,6 +15,13 @@ A script fills in the numbers below from each repo's results, and only if that r
 what is weak.
 
 {{ project_table }}
+
+## Newer work
+
+- [retail-demand-forecast](https://github.com/Iliya-Valizadeh/retail-demand-forecast): a six month forecast of Canadian home improvement sales. A plain "same month last year" method beat Holt-Winters, gradient boosting and a small Keras network, and the README says so.
+- [sba-loan-losses](https://github.com/Iliya-Valizadeh/sba-loan-losses): which small business loans lose the most money. The same summaries are built in DuckDB, in a Delta Lake table and in PySpark, and the three versions are checked against each other.
+- A PyTorch network as a challenger in [credit-risk-scorecard](https://github.com/Iliya-Valizadeh/credit-risk-scorecard). LightGBM still ranks better.
+- An agent loop in [bank-filings-rag](https://github.com/Iliya-Valizadeh/bank-filings-rag) that runs on a local model and refuses any answer whose page citations do not check out.
 
 ## How I work
 
