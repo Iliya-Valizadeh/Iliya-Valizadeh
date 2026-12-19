@@ -6,7 +6,7 @@ I study Data Science (BSc) at York University in Toronto, graduating April 2028.
 seeking a Winter 2027 internship, or a Summer 2027 internship or co-op, in data
 science, data engineering, or risk. Every repo below traces each reported number to
 code in CLAIMS.md and lists its limits plainly. Stack: Python, SQL, DuckDB, LightGBM,
-FAISS, pytest.
+PyTorch, PySpark and Delta Lake, FAISS, pytest.
 
 ## Projects
 
@@ -24,6 +24,13 @@ what is weak.
 | [loan-vintage-monitor](https://github.com/Iliya-Valizadeh/loan-vintage-monitor) | Trains a scorecard and a LightGBM model on LendingClub loans issued up to 2012, tests them on loans from 2014 and 2015, and tracks how the scores and the loans drift each quarter. | LightGBM looked better in time and no better out of time. ROC-AUC and the score drift stayed calm, but the calibration slipped, so those two would not have raised an alarm. | Out of time, ROC-AUC is 0.638 for the scorecard and 0.639 for LightGBM, against 0.660 and 0.679 in time. The gap between the models tops out at 0.0026, below the bar my plan set for using LightGBM |
 | [second-look](https://github.com/Iliya-Valizadeh/second-look) | Reads a bank or card statement in your browser and flags charges worth a second look: subscriptions, price rises, double charges and odd spending. Each flag comes with one plain sentence. | It failed the bar I set before I saw any result. After two fixes, two checks still fall short, including the share of recurring flags that are right. The repo reports that instead of moving the bar. | Share of planted recurring charges it finds ([recall](https://github.com/Iliya-Valizadeh/second-look/blob/main/docs/glossary.md#recall)), on synthetic statements only: 0.9588 (95% interval 0.9467 to 0.9695), against 0.7772 for a simple baseline |
 | [household-credit-stress](https://github.com/Iliya-Valizadeh/household-credit-stress) | Reads Canadian mortgage rates, jobless rates and mortgage arrears by region, forecasts next month's arrears, and grades its own forecasts in public once the real numbers come out. It refreshes every week. | The model does not beat the simplest baseline. Its shortfall sits mainly in March 2020 to December 2021, when payment deferrals held arrears down. | One month ahead, the model's test error is 0.73 basis points against 0.70 for the AR(1) baseline. The gap is 0.03 (interval -0.01 to 0.12), so there is no clear difference |
+
+## Newer work
+
+- [retail-demand-forecast](https://github.com/Iliya-Valizadeh/retail-demand-forecast): a six month forecast of Canadian home improvement sales. A plain "same month last year" method beat Holt-Winters, gradient boosting and a small Keras network, and the README says so.
+- [sba-loan-losses](https://github.com/Iliya-Valizadeh/sba-loan-losses): which small business loans lose the most money. The same summaries are built in DuckDB, in a Delta Lake table and in PySpark, and the three versions are checked against each other.
+- A PyTorch network as a challenger in [credit-risk-scorecard](https://github.com/Iliya-Valizadeh/credit-risk-scorecard). LightGBM still ranks better.
+- An agent loop in [bank-filings-rag](https://github.com/Iliya-Valizadeh/bank-filings-rag) that runs on a local model and refuses any answer whose page citations do not check out.
 
 ## How I work
 
