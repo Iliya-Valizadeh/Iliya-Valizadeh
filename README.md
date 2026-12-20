@@ -27,6 +27,7 @@ what is weak.
 
 ## Newer work
 
+- [retail-search-ranking](https://github.com/Iliya-Valizadeh/retail-search-ranking): ranks products for real shopping queries with keyword match, sentence embeddings and a LightGBM ranker, then sorts the queries it gets wrong by cause. Negation such as "laptop not chromebook" is the biggest group.
 - [retail-demand-forecast](https://github.com/Iliya-Valizadeh/retail-demand-forecast): a six month forecast of Canadian home improvement sales. A plain "same month last year" method beat Holt-Winters, gradient boosting and a small Keras network, and the README says so.
 - [sba-loan-losses](https://github.com/Iliya-Valizadeh/sba-loan-losses): which small business loans lose the most money. The same summaries are built in DuckDB, in a Delta Lake table and in PySpark, and the three versions are checked against each other.
 - A PyTorch network as a challenger in [credit-risk-scorecard](https://github.com/Iliya-Valizadeh/credit-risk-scorecard). LightGBM still ranks better.
