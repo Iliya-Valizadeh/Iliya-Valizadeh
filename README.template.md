@@ -2,11 +2,16 @@
 
 **I publish forecasts before the real numbers come out, then score them where anyone can check.**
 
-So far that is {{ household_credit_stress.live_written }} forecasts of Canadian mortgage arrears, with {{ household_credit_stress.live_scored }} scored because their month has arrived.
-It is too early to say my model beats a simple rule, and the record says so. My first
-forecast of home improvement store sales has been scored too. Six month forecasts for
-hundreds of other store types and provinces are now public, waiting for the real figures.
-The dates are in git, so I cannot change a guess afterwards without it showing.
+My October 2026 forecast for Canadian home improvement stores came within {{ retail_demand_forecast.live_miss }}% of the
+real number. I posted it the day before Statistics Canada released the figure. Another
+{{ retail_demand_forecast.posted }} forecasts for {{ retail_demand_forecast.series }} retail series are public now, along with {{ household_credit_stress.live_written }} for mortgage
+arrears. Each one gets checked when its month arrives.
+
+I work this way because a business has to plan before it knows the answer. The dates are
+in git, so I cannot change a guess afterwards without it showing.
+
+It is still early. One month of store sales and {{ household_credit_stress.live_scored }} arrears forecasts are scored so far,
+and my arrears model does not beat a simple rule yet.
 
 - [Mortgage arrears record](https://github.com/Iliya-Valizadeh/household-credit-stress/blob/main/ledger/forecasts.csv)
 - [Store sales record, every store type and province](https://github.com/Iliya-Valizadeh/retail-demand-forecast/blob/main/published_all_series.csv)
@@ -27,7 +32,6 @@ what is weak.
 
 ## Newer work
 
-- [retail-demand-forecast](https://github.com/Iliya-Valizadeh/retail-demand-forecast): store sales forecasts for Canada, by store type and province, with BigQuery ML, Dataform SQL and a tested Airflow job. One shared model beat a plain "same month last year" rule on most series. It lost on home improvement stores, so that forecast still uses the plain rule.
 - [retail-search-ranking](https://github.com/Iliya-Valizadeh/retail-search-ranking): ranks products for real shopping queries with keyword match, sentence embeddings and a LightGBM ranker, then sorts the queries it gets wrong by cause. Negation such as "laptop not chromebook" is the biggest group.
 - [ab-testing-toolkit](https://github.com/Iliya-Valizadeh/ab-testing-toolkit): small tested tools for reading A/B tests, then a real retail email experiment read end to end, with a holdout check for customers the email was not aimed at.
 - Version 2 of [credit-risk-scorecard](https://github.com/Iliya-Valizadeh/credit-risk-scorecard): all seven Home Credit tables, a LightGBM and CatBoost blend chosen on cross-validation, and the choice committed to git before the test set was scored once.

@@ -2,11 +2,16 @@
 
 **I publish forecasts before the real numbers come out, then score them where anyone can check.**
 
-So far that is 48 forecasts of Canadian mortgage arrears, with 16 scored because their month has arrived.
-It is too early to say my model beats a simple rule, and the record says so. My first
-forecast of home improvement store sales has been scored too. Six month forecasts for
-hundreds of other store types and provinces are now public, waiting for the real figures.
-The dates are in git, so I cannot change a guess afterwards without it showing.
+My October 2026 forecast for Canadian home improvement stores came within 0.3% of the
+real number. I posted it the day before Statistics Canada released the figure. Another
+2,100 forecasts for 350 retail series are public now, along with 48 for mortgage
+arrears. Each one gets checked when its month arrives.
+
+I work this way because a business has to plan before it knows the answer. The dates are
+in git, so I cannot change a guess afterwards without it showing.
+
+It is still early. One month of store sales and 16 arrears forecasts are scored so far,
+and my arrears model does not beat a simple rule yet.
 
 - [Mortgage arrears record](https://github.com/Iliya-Valizadeh/household-credit-stress/blob/main/ledger/forecasts.csv)
 - [Store sales record, every store type and province](https://github.com/Iliya-Valizadeh/retail-demand-forecast/blob/main/published_all_series.csv)
@@ -25,6 +30,7 @@ what is weak.
 
 | Project | What it is | Most interesting finding | Headline number |
 |---|---|---|---|
+| [retail-demand-forecast](https://github.com/Iliya-Valizadeh/retail-demand-forecast) | Forecasts monthly store sales in Canada for every store type and province with full Statistics Canada data. Each forecast is posted before the real number comes out and scored after. Built with BigQuery ML, Dataform SQL and a tested Airflow job. | One shared model beat the plain "same month last year" rule on most series in past data. It lost on home improvement stores, so that forecast still uses the plain rule. | My October 2026 home improvement forecast came within 0.3% of the real number. 2,100 more forecasts for 350 series are posted and waiting for their month |
 | [credit-risk-scorecard](https://github.com/Iliya-Valizadeh/credit-risk-scorecard) | A model that ranks loan applicants by the risk that they miss payments, then turns that score into a probability. It uses the public Home Credit data from Kaggle. | I weighted the rare class, and the raw probabilities came out far too high. A check without the weighting shows it barely moved the ranking, and that model was already calibrated, so the weighting was not needed. Taking gender out of the model narrowed the gap in declines between men and women but did not close it, because other inputs still carry gender. | How well it ranks risky applicants above safe ones ([ROC-AUC](https://github.com/Iliya-Valizadeh/credit-risk-scorecard/blob/main/docs/glossary.md#roc-auc)): 0.790 (interval 0.784 to 0.796) for a LightGBM and CatBoost blend, up from 0.769 for my first version and 0.752 for logistic regression |
 | [nyc-rideshare-congestion](https://github.com/Iliya-Valizadeh/nyc-rideshare-congestion) | Asks whether New York's congestion toll, which began on January 5, 2025, changed Uber and Lyft trips into lower Manhattan, compared with trips into other zones. It runs a tested pipeline over the public NYC TLC trip data. | The same comparison already showed a fall in 2024, before any toll, so trips into the zone were slipping already. Taking that slide out leaves a small fall that the data cannot tell from no change. | Trips into the zone fell 6.7% more than into the comparison zones in 2025, but 5.4% in 2024, with no toll. With that earlier slide taken out, the fall is 1.4% (95% interval 2.7% lower to 0.2% higher) |
 | [bank-filings-rag](https://github.com/Iliya-Valizadeh/bank-filings-rag) | Answers questions about the annual reports of RBC, TD and BMO and names the page each answer came from. The text is turned into vectors on my own machine, not sent to a hosted service. | The model that turns text into vectors reads only the start of a page, so it missed most of each one. Short pieces, plus a second model that reorders the results, found the right page far more often. | How often the right page is in the top five ([hit@5](https://github.com/Iliya-Valizadeh/bank-filings-rag/blob/main/docs/glossary.md#hit5)): 0.83 (interval 0.76 to 0.89) on 131 test questions, up from 0.61 with whole pages. A script checked every question against the reports, and I checked 12 by hand |
@@ -36,7 +42,6 @@ what is weak.
 
 ## Newer work
 
-- [retail-demand-forecast](https://github.com/Iliya-Valizadeh/retail-demand-forecast): store sales forecasts for Canada, by store type and province, with BigQuery ML, Dataform SQL and a tested Airflow job. One shared model beat a plain "same month last year" rule on most series. It lost on home improvement stores, so that forecast still uses the plain rule.
 - [retail-search-ranking](https://github.com/Iliya-Valizadeh/retail-search-ranking): ranks products for real shopping queries with keyword match, sentence embeddings and a LightGBM ranker, then sorts the queries it gets wrong by cause. Negation such as "laptop not chromebook" is the biggest group.
 - [ab-testing-toolkit](https://github.com/Iliya-Valizadeh/ab-testing-toolkit): small tested tools for reading A/B tests, then a real retail email experiment read end to end, with a holdout check for customers the email was not aimed at.
 - Version 2 of [credit-risk-scorecard](https://github.com/Iliya-Valizadeh/credit-risk-scorecard): all seven Home Credit tables, a LightGBM and CatBoost blend chosen on cross-validation, and the choice committed to git before the test set was scored once.

@@ -57,7 +57,8 @@ PLACEHOLDER_RE = re.compile(r"\{\{\s*([a-zA-Z0-9_.]+)\s*\}\}")
 # A "-" counts as a minus sign only when no digit comes right before it, so a range
 # written "0.762-0.775" reads as 0.762 and 0.775, the way tools/claims_check.py reads
 # it, while "; -0.20" still reads as a negative number.
-VALUE_NUMBER_RE = re.compile(r"(?:(?<![\d.])-)?\d+(?:\.\d+)?%?")
+# "2,100" is one number: a comma followed by exactly three digits joins them.
+VALUE_NUMBER_RE = re.compile(r"(?:(?<![\d.])-)?(?:\d{1,3}(?:,\d{3})+(?!\d)|\d+)(?:\.\d+)?%?")
 TABLE_TOKEN = "{{ project_table }}"
 NO_NUMBER_TEXT = "None. It holds rules and templates, not a model"
 SOURCES_LINE_RE = re.compile(r"^\s*-\s*`([\w.-]+)`\s+at\s+`([0-9a-f]{7,40})`")
@@ -236,7 +237,7 @@ def value_cell_matches(value_cell: str, formatted: str, config: NumberConfig) ->
     for m in VALUE_NUMBER_RE.finditer(value_cell):
         text = m.group(0)
         is_percent = text.endswith("%")
-        num = Decimal(text.rstrip("%"))
+        num = Decimal(text.rstrip("%").replace(",", ""))
         candidates = {num}
         if is_percent:
             candidates.add(num / 100)

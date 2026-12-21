@@ -17,6 +17,45 @@
 # or a headline uses a placeholder not defined here (ADR 0001).
 
 [[project]]
+repo = "retail-demand-forecast"
+metrics_file = "live_check.json"
+what = """
+Forecasts monthly store sales in Canada for every store type and province with full
+Statistics Canada data. Each forecast is posted before the real number comes out and
+scored after. Built with BigQuery ML, Dataform SQL and a tested Airflow job.
+"""
+finding = """
+One shared model beat the plain "same month last year" rule on most series in past data.
+It lost on home improvement stores, so that forecast still uses the plain rule.
+"""
+headline = """
+My October 2026 home improvement forecast came within {{ retail_demand_forecast.live_miss }}% of the real number.
+{{ retail_demand_forecast.posted }} more forecasts for {{ retail_demand_forecast.series }} series are posted and waiting for their month
+"""
+
+[[project.number]]
+id = "retail_demand_forecast.live_miss"
+path = "scored.0.miss_pct"
+row = "Live check: forecast for Oct 2026, published value, miss, inside the range"
+decimals = 1
+absolute = true
+
+[[project.number]]
+id = "retail_demand_forecast.posted"
+file = "live_scores.json"
+path = "forecasts_published"
+row = "Public record for 350 series: forecasts, series, scored so far"
+decimals = 0
+thousands = true
+
+[[project.number]]
+id = "retail_demand_forecast.series"
+file = "live_scores.json"
+path = "series_published"
+row = "Public record for 350 series: forecasts, series, scored so far"
+decimals = 0
+
+[[project]]
 repo = "credit-risk-scorecard"
 metrics_file = "reports/metrics.json"
 what = """
