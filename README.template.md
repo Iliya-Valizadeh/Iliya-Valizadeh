@@ -19,7 +19,9 @@ what is weak.
 ## Newer work
 
 - [retail-search-ranking](https://github.com/Iliya-Valizadeh/retail-search-ranking): ranks products for real shopping queries with keyword match, sentence embeddings and a LightGBM ranker, then sorts the queries it gets wrong by cause. Negation such as "laptop not chromebook" is the biggest group.
-- [retail-demand-forecast](https://github.com/Iliya-Valizadeh/retail-demand-forecast): a six month forecast of Canadian home improvement sales. A plain "same month last year" method beat Holt-Winters, gradient boosting and a small Keras network, and the README says so.
+- [retail-demand-forecast](https://github.com/Iliya-Valizadeh/retail-demand-forecast): a six month forecast of Canadian home improvement sales. A plain "same month last year" method had a smaller error than Holt-Winters, gradient boosting or a small Keras network, so it is the one in use.
+- [ab-testing-toolkit](https://github.com/Iliya-Valizadeh/ab-testing-toolkit): small tested tools for reading A/B tests, then a real retail email experiment read end to end, with a holdout check for customers the email was not aimed at.
+- History features in [credit-risk-scorecard](https://github.com/Iliya-Valizadeh/credit-risk-scorecard): three more tables of each applicant's past, added one at a time, with the test set scored once.
 - [sba-loan-losses](https://github.com/Iliya-Valizadeh/sba-loan-losses): which small business loans lose the most money. The same summaries are built in DuckDB, in a Delta Lake table and in PySpark, and the three versions are checked against each other.
 - A PyTorch network as a challenger in [credit-risk-scorecard](https://github.com/Iliya-Valizadeh/credit-risk-scorecard). LightGBM still ranks better.
 - An agent loop in [bank-filings-rag](https://github.com/Iliya-Valizadeh/bank-filings-rag) that runs on a local model and refuses any answer whose page citations do not check out.
