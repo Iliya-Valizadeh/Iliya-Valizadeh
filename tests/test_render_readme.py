@@ -193,8 +193,8 @@ def test_parse_claims_table_on_real_fixtures() -> None:
 
 def test_offline_fetcher_reads_recorded_commits() -> None:
     fetcher = rr.OfflineFetcher(FIXTURES)
-    assert fetcher.commit("credit-risk-scorecard") == "1bbbe19916034ec861d8937163a9bf368a69d874"
-    assert fetcher.commit("bank-filings-rag") == "df3968770af4aa58b01a66428721bc714e1c09c8"
+    assert fetcher.commit("credit-risk-scorecard") == "389d1a45a51ed068c1f3f59a4aaaec65a1f032ff"
+    assert fetcher.commit("bank-filings-rag") == "ccb5875811cadb7a41bf6b85727588496ab9b78a"
 
 
 def test_offline_fetcher_unknown_repo() -> None:
@@ -225,12 +225,12 @@ def test_render_matches_committed_readme() -> None:
     committed = (ROOT / "README.md").read_text(encoding="utf-8")
     assert rendered == committed
     assert sources == {
-        "credit-risk-scorecard": "1bbbe19916034ec861d8937163a9bf368a69d874",
+        "credit-risk-scorecard": "389d1a45a51ed068c1f3f59a4aaaec65a1f032ff",
         "nyc-rideshare-congestion": "9a88bb4e8fb89779eea5d0efb8ef1703be7d5bee",
-        "bank-filings-rag": "df3968770af4aa58b01a66428721bc714e1c09c8",
+        "bank-filings-rag": "ccb5875811cadb7a41bf6b85727588496ab9b78a",
         "bank-var-backtest": "cca4b0865fadb96c94d35afeccde7f7550ac09b3",
         "second-look": "09792d4eb2516ff41600fc732f569edcba776729",
-        "household-credit-stress": "faa475e0143f38032c2479f9fedf56b7b3ea2b20",
+        "household-credit-stress": "06635bc8c5bec1d7ddd4996369fd11fef620f69a",
         "pillar3-pd-backtest": "7df678482c594aae6a6b609bcf0a23f61df339bd",
         "loan-vintage-monitor": "c361773f8112b3b1547e12c74adeb8c2bc8bb3e0",
     }
