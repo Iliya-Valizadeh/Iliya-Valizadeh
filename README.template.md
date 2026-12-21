@@ -4,12 +4,12 @@
 
 So far that is {{ household_credit_stress.live_written }} forecasts of Canadian mortgage arrears, with {{ household_credit_stress.live_scored }} scored because their month has arrived.
 It is too early to say my model beats a simple rule, and the record says so. My first
-forecast of home improvement store sales has been scored too, and the next six months
-are already published. The dates are in git, so I cannot change a guess afterwards
-without it showing.
+forecast of home improvement store sales has been scored too. Six month forecasts for
+hundreds of other store types and provinces are now public, waiting for the real figures.
+The dates are in git, so I cannot change a guess afterwards without it showing.
 
 - [Mortgage arrears record](https://github.com/Iliya-Valizadeh/household-credit-stress/blob/main/ledger/forecasts.csv)
-- [Store sales record](https://github.com/Iliya-Valizadeh/retail-demand-forecast/blob/main/published_forecasts.json)
+- [Store sales record, every store type and province](https://github.com/Iliya-Valizadeh/retail-demand-forecast/blob/main/published_all_series.csv)
 
 I study Data Science (BSc, co-op) at York University in Toronto, graduating April 2028.
 I am seeking a Winter 2027 internship, or a Summer 2027 internship or co-op, in data
@@ -27,7 +27,7 @@ what is weak.
 
 ## Newer work
 
-- [retail-demand-forecast](https://github.com/Iliya-Valizadeh/retail-demand-forecast): a six month forecast of Canadian home improvement sales, with the data in BigQuery, Dataform SQL and a tested Airflow job. A plain "same month last year" method had a smaller error than Holt-Winters, gradient boosting or two small Keras networks, so it is the one in use.
+- [retail-demand-forecast](https://github.com/Iliya-Valizadeh/retail-demand-forecast): store sales forecasts for Canada, by store type and province, with BigQuery ML, Dataform SQL and a tested Airflow job. One shared model beat a plain "same month last year" rule on most series. It lost on home improvement stores, so that forecast still uses the plain rule.
 - [retail-search-ranking](https://github.com/Iliya-Valizadeh/retail-search-ranking): ranks products for real shopping queries with keyword match, sentence embeddings and a LightGBM ranker, then sorts the queries it gets wrong by cause. Negation such as "laptop not chromebook" is the biggest group.
 - [ab-testing-toolkit](https://github.com/Iliya-Valizadeh/ab-testing-toolkit): small tested tools for reading A/B tests, then a real retail email experiment read end to end, with a holdout check for customers the email was not aimed at.
 - Version 2 of [credit-risk-scorecard](https://github.com/Iliya-Valizadeh/credit-risk-scorecard): all seven Home Credit tables, a LightGBM and CatBoost blend chosen on cross-validation, and the choice committed to git before the test set was scored once.
