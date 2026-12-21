@@ -263,7 +263,7 @@ class OnlineFetcher(Fetcher):
     def commit(self, repo: str) -> str:
         url = f"https://github.com/{GITHUB_USER}/{repo}"
         result = subprocess.run(
-            ["git", "ls-remote", url, "refs/heads/main"],
+            ["git", "ls-remote", url, "HEAD"],
             capture_output=True,
             text=True,
             timeout=30,
@@ -271,7 +271,7 @@ class OnlineFetcher(Fetcher):
         )
         line = result.stdout.strip()
         if not line:
-            raise RenderError(f"{repo}: 'git ls-remote' found no main branch at {url}")
+            raise RenderError(f"{repo}: 'git ls-remote' found no default branch at {url}")
         return line.split()[0]
 
     def read(self, repo: str, commit: str, file: str) -> str:
