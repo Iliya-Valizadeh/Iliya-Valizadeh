@@ -33,28 +33,15 @@ still carry gender.
 headline = """
 How well it ranks risky applicants above safe ones
 ([ROC-AUC](https://github.com/Iliya-Valizadeh/credit-risk-scorecard/blob/main/docs/glossary.md#roc-auc)):
-{{ credit_risk_scorecard.lightgbm_roc_auc }} (interval
-{{ credit_risk_scorecard.lightgbm_roc_auc_lo }} to {{ credit_risk_scorecard.lightgbm_roc_auc_hi }}),
-against {{ credit_risk_scorecard.logreg_roc_auc }} for a logistic regression baseline.
-Trained without class weighting, the raw LightGBM is already calibrated
-(Brier score {{ credit_risk_scorecard.unweighted_brier }})
+{{ credit_risk_scorecard.v2_auc }} (interval {{ credit_risk_scorecard.v2_auc_lo }} to
+{{ credit_risk_scorecard.v2_auc_hi }}) for a LightGBM and CatBoost blend, up from
+{{ credit_risk_scorecard.lightgbm_roc_auc }} for my first version and
+{{ credit_risk_scorecard.logreg_roc_auc }} for logistic regression
 """
 
 [[project.number]]
 id = "credit_risk_scorecard.lightgbm_roc_auc"
 path = "models.lightgbm.roc_auc"
-row = "[ROC-AUC](docs/glossary.md#roc-auc) and [PR-AUC](docs/glossary.md#pr-auc) by model, with 95% intervals"
-decimals = 3
-
-[[project.number]]
-id = "credit_risk_scorecard.lightgbm_roc_auc_lo"
-path = "bootstrap.roc_auc.lightgbm.lo"
-row = "[ROC-AUC](docs/glossary.md#roc-auc) and [PR-AUC](docs/glossary.md#pr-auc) by model, with 95% intervals"
-decimals = 3
-
-[[project.number]]
-id = "credit_risk_scorecard.lightgbm_roc_auc_hi"
-path = "bootstrap.roc_auc.lightgbm.hi"
 row = "[ROC-AUC](docs/glossary.md#roc-auc) and [PR-AUC](docs/glossary.md#pr-auc) by model, with 95% intervals"
 decimals = 3
 
@@ -65,12 +52,25 @@ row = "[ROC-AUC](docs/glossary.md#roc-auc) and [PR-AUC](docs/glossary.md#pr-auc)
 decimals = 3
 
 [[project.number]]
-id = "credit_risk_scorecard.unweighted_brier"
-path = "unweighted.lightgbm.brier"
-row = "LightGBM without class weighting (ROC-AUC, PR-AUC, mean PD, Brier, [ECE](docs/glossary.md#ece); raw, then isotonic)"
-decimals = 4
-file = "reports/weighting_check.json"
+id = "credit_risk_scorecard.v2_auc"
+file = "reports/v2_final.json"
+path = "arms.v2 blend.roc_auc"
+row = "Version 2 test ROC-AUC with 95% interval (base, current, v2 LightGBM, v2 blend)"
+decimals = 3
 
+[[project.number]]
+id = "credit_risk_scorecard.v2_auc_lo"
+file = "reports/v2_final.json"
+path = "arms.v2 blend.ci.lo"
+row = "Version 2 test ROC-AUC with 95% interval (base, current, v2 LightGBM, v2 blend)"
+decimals = 3
+
+[[project.number]]
+id = "credit_risk_scorecard.v2_auc_hi"
+file = "reports/v2_final.json"
+path = "arms.v2 blend.ci.hi"
+row = "Version 2 test ROC-AUC with 95% interval (base, current, v2 LightGBM, v2 blend)"
+decimals = 3
 
 [[project]]
 repo = "nyc-rideshare-congestion"
@@ -132,71 +132,27 @@ decimals = 1
 percent = true
 absolute = true
 
-
 [[project]]
 repo = "bank-filings-rag"
 metrics_file = "reports/metrics.json"
 what = """
-Answers questions about RBC's 2024 Annual Report and names the page each answer came
-from. The text is turned into vectors on my own machine, not sent to a hosted service.
+Answers questions about the annual reports of RBC, TD and BMO and names the page each
+answer came from. The text is turned into vectors on my own machine, not sent to a
+hosted service.
 """
 finding = """
-The model that turns text into vectors reads only the start of each page, and most
-pages are much longer than that. So search by meaning over whole pages mostly sees the
-top of each page. A model that reads more could change which setup wins.
+The model that turns text into vectors reads only the start of a page, so it missed most
+of each one. Short pieces, plus a second model that reorders the results, found the
+right page far more often.
 """
 headline = """
 How often the right page is in the top five
 ([hit@5](https://github.com/Iliya-Valizadeh/bank-filings-rag/blob/main/docs/glossary.md#hit5)):
-{{ bank_filings_rag.hit5 }} ({{ bank_filings_rag.interval_level }} interval {{ bank_filings_rag.hit5_lo }} to
-{{ bank_filings_rag.hit5_hi }}) on {{ bank_filings_rag.n_all }} questions, against
-{{ bank_filings_rag.baseline_hit5 }} for fixed-size chunks. An exact test gives
-p = {{ bank_filings_rag.p_value }}, so this is not conclusive. I checked
-{{ bank_filings_rag.n_verified }} of the questions by hand, and a script checked the rest
+{{ bank_filings_rag.new_hit5 }} (interval {{ bank_filings_rag.new_hit5_lo }} to
+{{ bank_filings_rag.new_hit5_hi }}) on {{ bank_filings_rag.n_test }} test questions, up from
+{{ bank_filings_rag.old_hit5 }} with whole pages. A script checked every question against
+the reports, and I checked {{ bank_filings_rag.n_verified }} by hand
 """
-
-[[project.number]]
-id = "bank_filings_rag.hit5"
-path = "headline.model.value"
-row = "Headline [hit@5](docs/glossary.md#hit5), whole pages + hybrid, all 30 questions, with its 95% interval"
-decimals = 2
-
-[[project.number]]
-id = "bank_filings_rag.hit5_lo"
-path = "headline.model.ci_low"
-row = "Headline [hit@5](docs/glossary.md#hit5), whole pages + hybrid, all 30 questions, with its 95% interval"
-decimals = 2
-
-[[project.number]]
-id = "bank_filings_rag.hit5_hi"
-path = "headline.model.ci_high"
-row = "Headline [hit@5](docs/glossary.md#hit5), whole pages + hybrid, all 30 questions, with its 95% interval"
-decimals = 2
-
-[[project.number]]
-id = "bank_filings_rag.baseline_hit5"
-path = "headline.baseline.value"
-row = "[Baseline](docs/glossary.md#baseline) hit@5, fixed chunks + dense, all 30 questions, with its 95% interval"
-decimals = 2
-
-[[project.number]]
-id = "bank_filings_rag.p_value"
-path = "headline.paired_gap.p_value"
-row = "[Exact test](docs/glossary.md#exact-test) (McNemar) two-sided p-value for that gap, all 30 questions"
-decimals = 3
-
-[[project.number]]
-id = "bank_filings_rag.interval_level"
-path = "interval.level"
-row = "Confidence level for every interval"
-decimals = 0
-percent = true
-
-[[project.number]]
-id = "bank_filings_rag.n_all"
-path = "n_questions.all"
-row = "Questions in the [answer key](docs/glossary.md#answer-key)"
-decimals = 0
 
 [[project.number]]
 id = "bank_filings_rag.n_verified"
@@ -204,6 +160,40 @@ path = "n_questions.verified"
 row = "Hand-checked questions"
 decimals = 0
 
+[[project.number]]
+id = "bank_filings_rag.new_hit5"
+file = "reports/retrieval_test_v2.json"
+path = "setups.final.hit"
+row = "Retrieval test, new setup (100-word chunks, hybrid 0.35, reranker): hit@5 and MRR"
+decimals = 2
+
+[[project.number]]
+id = "bank_filings_rag.new_hit5_lo"
+file = "reports/retrieval_test_v2.json"
+path = "setups.final.hit_ci.0"
+row = "Retrieval test, new setup (100-word chunks, hybrid 0.35, reranker): hit@5 and MRR"
+decimals = 2
+
+[[project.number]]
+id = "bank_filings_rag.new_hit5_hi"
+file = "reports/retrieval_test_v2.json"
+path = "setups.final.hit_ci.1"
+row = "Retrieval test, new setup (100-word chunks, hybrid 0.35, reranker): hit@5 and MRR"
+decimals = 2
+
+[[project.number]]
+id = "bank_filings_rag.old_hit5"
+file = "reports/retrieval_test_v2.json"
+path = "setups.current.hit"
+row = "Retrieval test, old best (whole pages, hybrid): hit@5 and MRR with 95% intervals"
+decimals = 2
+
+[[project.number]]
+id = "bank_filings_rag.n_test"
+file = "reports/question_counts.json"
+path = "test"
+row = "Test questions in the verified bank"
+decimals = 0
 
 [[project]]
 repo = "bank-var-backtest"
@@ -246,7 +236,6 @@ id = "bank_var_backtest.fhs500"
 path = "backtest.books.banks.models.fhs500.exceptions"
 row = "Banks, GARCH filtered 500"
 decimals = 0
-
 
 [[project]]
 repo = "pillar3-pd-backtest"
@@ -303,7 +292,6 @@ path = "overall.1.portfolios_fewer_defaults_than_pd"
 row = "Portfolios with fewer defaults than the PDs predicted, fiscal 2025"
 decimals = 0
 
-
 [[project]]
 repo = "loan-vintage-monitor"
 metrics_file = "reports/metrics.json"
@@ -352,7 +340,6 @@ id = "loan_vintage_monitor.gap_hi"
 path = "roc_auc.gap_lightgbm_minus_scorecard_ci.hi"
 row = "Upper end of the paired gap interval (LightGBM minus scorecard)"
 decimals = 4
-
 
 [[project]]
 repo = "second-look"
@@ -460,3 +447,14 @@ path = "model.h1.gap_bp.ci_high"
 row = "arx minus AR(1) test MAE gap, 1 month ahead (95% interval)"
 decimals = 2
 
+[[project.number]]
+id = "household_credit_stress.live_written"
+file = "reports/ledger_score.json"
+path = "forecast_rows"
+row = "Live ledger: forecast rows written so far"
+
+[[project.number]]
+id = "household_credit_stress.live_scored"
+file = "reports/ledger_score.json"
+path = "by_horizon.h1.scored_rows"
+row = "Live ledger: forecasts scored, 1 month ahead (as of the September 2026 CBA file)"
