@@ -12,6 +12,7 @@ here; nothing else in the tests needs to change unless the file's shape changed 
 - `loan-vintage-monitor` at `c361773f8112b3b1547e12c74adeb8c2bc8bb3e0`: `CLAIMS.md` `reports/metrics.json`
 - `nyc-rideshare-congestion` at `9a88bb4e8fb89779eea5d0efb8ef1703be7d5bee`: `CLAIMS.md` `reports/extended.json`
 - `pillar3-pd-backtest` at `7df678482c594aae6a6b609bcf0a23f61df339bd`: `CLAIMS.md` `reports/backtest_summary.json`
+- `retail-demand-forecast` at `0ed979d2b5b2e94f9f5b0dfe835806345d67a219`: `CLAIMS.md` `live_check.json` `live_scores.json`
 - `second-look` at `09792d4eb2516ff41600fc732f569edcba776729`: `CLAIMS.md` `reports/metrics.json`
 
-All eight are used by `projects.toml`.
+All nine are used by `projects.toml`.

@@ -126,6 +126,12 @@ def test_value_cell_matches_a_real_negative_number() -> None:
     assert not rr.value_cell_matches("3; -0.20; 9", "0.20", config)
 
 
+def test_value_cell_matches_a_number_with_a_thousands_comma() -> None:
+    config = rr.NumberConfig(id="x", path="x", row="x", decimals=0, percent=False, thousands=True)
+    assert rr.value_cell_matches("2,100; 350; 0", "2,100", config)
+    assert not rr.value_cell_matches("2,100; 350; 0", "100", config)
+
+
 # --- json_value ------------------------------------------------------------------------
 
 
@@ -174,6 +180,7 @@ def test_parse_claims_table_ignores_non_claims_tables() -> None:
 
 def test_parse_claims_table_on_real_fixtures() -> None:
     for repo in (
+        "retail-demand-forecast",
         "credit-risk-scorecard",
         "bank-filings-rag",
         "second-look",
@@ -225,6 +232,7 @@ def test_render_matches_committed_readme() -> None:
     committed = (ROOT / "README.md").read_text(encoding="utf-8")
     assert rendered == committed
     assert sources == {
+        "retail-demand-forecast": "0ed979d2b5b2e94f9f5b0dfe835806345d67a219",
         "credit-risk-scorecard": "389d1a45a51ed068c1f3f59a4aaaec65a1f032ff",
         "nyc-rideshare-congestion": "9a88bb4e8fb89779eea5d0efb8ef1703be7d5bee",
         "bank-filings-rag": "ccb5875811cadb7a41bf6b85727588496ab9b78a",
