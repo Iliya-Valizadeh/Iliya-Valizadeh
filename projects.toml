@@ -72,10 +72,10 @@ still carry gender.
 headline = """
 How well it ranks risky applicants above safe ones
 ([ROC-AUC](https://github.com/Iliya-Valizadeh/credit-risk-scorecard/blob/main/docs/glossary.md#roc-auc)):
-{{ credit_risk_scorecard.v2_auc }} (interval {{ credit_risk_scorecard.v2_auc_lo }} to
-{{ credit_risk_scorecard.v2_auc_hi }}) for a LightGBM and CatBoost blend, up from
-{{ credit_risk_scorecard.lightgbm_roc_auc }} for my first version and
-{{ credit_risk_scorecard.logreg_roc_auc }} for logistic regression
+{{ credit_risk_scorecard.full_auc }} (interval {{ credit_risk_scorecard.full_auc_lo }} to
+{{ credit_risk_scorecard.full_auc_hi }}) with each person's full loan history, up from
+{{ credit_risk_scorecard.v2_auc }} for version 2 and
+{{ credit_risk_scorecard.lightgbm_roc_auc }} for my first version
 """
 
 [[project.number]]
@@ -85,29 +85,30 @@ row = "[ROC-AUC](docs/glossary.md#roc-auc) and [PR-AUC](docs/glossary.md#pr-auc)
 decimals = 3
 
 [[project.number]]
-id = "credit_risk_scorecard.logreg_roc_auc"
-path = "models.logreg.roc_auc"
-row = "[ROC-AUC](docs/glossary.md#roc-auc) and [PR-AUC](docs/glossary.md#pr-auc) by model, with 95% intervals"
+id = "credit_risk_scorecard.full_auc"
+file = "reports/full_final.json"
+path = "arms.full_blend.roc_auc"
+row = "Full-history test ROC-AUC with 95% interval (scorecard, version 2, full history)"
+decimals = 3
+
+[[project.number]]
+id = "credit_risk_scorecard.full_auc_lo"
+file = "reports/full_final.json"
+path = "arms.full_blend.roc_auc_ci.lo"
+row = "Full-history test ROC-AUC with 95% interval (scorecard, version 2, full history)"
+decimals = 3
+
+[[project.number]]
+id = "credit_risk_scorecard.full_auc_hi"
+file = "reports/full_final.json"
+path = "arms.full_blend.roc_auc_ci.hi"
+row = "Full-history test ROC-AUC with 95% interval (scorecard, version 2, full history)"
 decimals = 3
 
 [[project.number]]
 id = "credit_risk_scorecard.v2_auc"
 file = "reports/v2_final.json"
 path = "arms.v2 blend.roc_auc"
-row = "Version 2 test ROC-AUC with 95% interval (base, current, v2 LightGBM, v2 blend)"
-decimals = 3
-
-[[project.number]]
-id = "credit_risk_scorecard.v2_auc_lo"
-file = "reports/v2_final.json"
-path = "arms.v2 blend.ci.lo"
-row = "Version 2 test ROC-AUC with 95% interval (base, current, v2 LightGBM, v2 blend)"
-decimals = 3
-
-[[project.number]]
-id = "credit_risk_scorecard.v2_auc_hi"
-file = "reports/v2_final.json"
-path = "arms.v2 blend.ci.hi"
 row = "Version 2 test ROC-AUC with 95% interval (base, current, v2 LightGBM, v2 blend)"
 decimals = 3
 

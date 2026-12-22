@@ -7,7 +7,7 @@ here; nothing else in the tests needs to change unless the file's shape changed 
 
 - `bank-filings-rag` at `0ed6c60b1ae90eec73b660c3116e2da48e80e913`: `CLAIMS.md` `reports/metrics.json` `reports/retrieval_test_v2.json` `reports/question_counts.json` `reports/router_test.json`
 - `bank-var-backtest` at `cca4b0865fadb96c94d35afeccde7f7550ac09b3`: `CLAIMS.md` `reports/metrics.json`
-- `credit-risk-scorecard` at `389d1a45a51ed068c1f3f59a4aaaec65a1f032ff`: `CLAIMS.md` `reports/metrics.json` `reports/v2_final.json`
+- `credit-risk-scorecard` at `eaf3c60616838b2989b624cd7f5453a9a786694e`: `CLAIMS.md` `reports/metrics.json` `reports/v2_final.json` `reports/full_final.json`
 - `household-credit-stress` at `06635bc8c5bec1d7ddd4996369fd11fef620f69a`: `CLAIMS.md` `reports/metrics.json` `reports/ledger_score.json`
 - `loan-vintage-monitor` at `c361773f8112b3b1547e12c74adeb8c2bc8bb3e0`: `CLAIMS.md` `reports/metrics.json`
 - `nyc-rideshare-congestion` at `9a88bb4e8fb89779eea5d0efb8ef1703be7d5bee`: `CLAIMS.md` `reports/extended.json`
