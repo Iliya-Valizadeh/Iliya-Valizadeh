@@ -200,7 +200,7 @@ def test_parse_claims_table_on_real_fixtures() -> None:
 
 def test_offline_fetcher_reads_recorded_commits() -> None:
     fetcher = rr.OfflineFetcher(FIXTURES)
-    assert fetcher.commit("credit-risk-scorecard") == "389d1a45a51ed068c1f3f59a4aaaec65a1f032ff"
+    assert fetcher.commit("credit-risk-scorecard") == "eaf3c60616838b2989b624cd7f5453a9a786694e"
     assert fetcher.commit("bank-filings-rag") == "0ed6c60b1ae90eec73b660c3116e2da48e80e913"
 
 
@@ -233,7 +233,7 @@ def test_render_matches_committed_readme() -> None:
     assert rendered == committed
     assert sources == {
         "retail-demand-forecast": "0ed979d2b5b2e94f9f5b0dfe835806345d67a219",
-        "credit-risk-scorecard": "389d1a45a51ed068c1f3f59a4aaaec65a1f032ff",
+        "credit-risk-scorecard": "eaf3c60616838b2989b624cd7f5453a9a786694e",
         "nyc-rideshare-congestion": "9a88bb4e8fb89779eea5d0efb8ef1703be7d5bee",
         "bank-filings-rag": "0ed6c60b1ae90eec73b660c3116e2da48e80e913",
         "bank-var-backtest": "cca4b0865fadb96c94d35afeccde7f7550ac09b3",
