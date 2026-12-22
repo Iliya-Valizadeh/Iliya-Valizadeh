@@ -10,27 +10,42 @@ arrears. Each one gets checked when its month arrives.
 I work this way because a business has to plan before it knows the answer. The dates are
 in git, so I cannot change a guess afterwards without it showing.
 
-It is still early. One month of store sales and {{ household_credit_stress.live_scored }} arrears forecasts are scored so far,
-and my arrears model does not beat a simple rule yet.
+It is still early. One month of store sales and {{ household_credit_stress.live_scored }} arrears forecasts are scored so far.
 
-- [Mortgage arrears record](https://github.com/Iliya-Valizadeh/household-credit-stress/blob/main/ledger/forecasts.csv)
 - [Store sales record, every store type and province](https://github.com/Iliya-Valizadeh/retail-demand-forecast/blob/main/published_all_series.csv)
+- [Mortgage arrears record](https://github.com/Iliya-Valizadeh/household-credit-stress/blob/main/ledger/forecasts.csv)
 
-I study Data Science (BSc, co-op) at York University in Toronto, graduating April 2028.
-I am seeking a Winter 2027 internship, or a Summer 2027 internship or co-op, in data
-science, data engineering, or risk. Every repo below traces each reported number to
-code in CLAIMS.md and lists its limits plainly. Stack: Python, SQL, TensorFlow,
-LightGBM, BigQuery, Airflow, DuckDB, PySpark and Delta Lake, FAISS, pytest.
+## Start with these three
 
-## Projects
+**[Store sales forecasts](https://github.com/Iliya-Valizadeh/retail-demand-forecast)**<br>
+What a store chain needs to plan the next six months. Built with BigQuery, Dataform and a tested Airflow job.
 
-A script fills in the numbers below from each repo's results, and only if that repo's
-`CLAIMS.md` lists them. Each repo also records its design choices and has a page on
-what is weak.
+**[Credit risk scorecard](https://github.com/Iliya-Valizadeh/credit-risk-scorecard)**<br>
+Ranks loan applicants by risk and turns the score into a real probability. I saved my final choice in git before I looked at the test results.
+
+**[Bank report question answering](https://github.com/Iliya-Valizadeh/bank-filings-rag)**<br>
+Ask about an annual report from RBC, TD or BMO and see the page behind the answer. I ran {{ bank_filings_rag.n_lookalike }} lookalike questions to fool it and none got a wrong checked answer.
+
+## About me
+
+I'm in my third year of Data Science at York University in Toronto (BSc, co-op), and I graduate in April 2028.
+Last summer I worked as a data science researcher there. I turned a weekly Excel job into a short Python script and built a Tableau dashboard the team still uses.
+
+I'm looking for a Winter 2027 internship, or a Summer 2027 internship or co-op, in data
+science, data engineering or risk. I work in Python, SQL, TensorFlow, LightGBM, BigQuery, Airflow,
+Databricks, DuckDB and Tableau.
+
+## All projects
+
+Open this for every project with its main finding and number. A script fills the numbers in from each repo,
+and only if that repo's `CLAIMS.md` lists them.
+
+<details>
+<summary>Show all projects</summary>
 
 {{ project_table }}
 
-## Newer work
+### Newer work
 
 - [retail-search-ranking](https://github.com/Iliya-Valizadeh/retail-search-ranking): ranks products for real shopping queries with keyword match, sentence embeddings and a LightGBM ranker, then sorts the queries it gets wrong by cause. Negation such as "laptop not chromebook" is the biggest group.
 - [ab-testing-toolkit](https://github.com/Iliya-Valizadeh/ab-testing-toolkit): small tested tools for reading A/B tests, then a real retail email experiment read end to end, with a holdout check for customers the email was not aimed at.
@@ -38,6 +53,8 @@ what is weak.
 - [sba-loan-losses](https://github.com/Iliya-Valizadeh/sba-loan-losses): which small business loans lose the most money. The same summaries are built in DuckDB, in a Delta Lake table and in PySpark, and the three versions are checked against each other.
 - A PyTorch network as a challenger in [credit-risk-scorecard](https://github.com/Iliya-Valizadeh/credit-risk-scorecard). LightGBM still ranks better.
 - An agent loop in [bank-filings-rag](https://github.com/Iliya-Valizadeh/bank-filings-rag) that runs on a local model and refuses any answer whose page citations do not check out.
+
+</details>
 
 ## How I work
 
