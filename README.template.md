@@ -17,13 +17,16 @@ It is still early. One month of store sales and {{ household_credit_stress.live_
 
 ## Start with these three
 
-**[Store sales forecasts](https://github.com/Iliya-Valizadeh/retail-demand-forecast)**<br>
+### [Store sales forecasts](https://github.com/Iliya-Valizadeh/retail-demand-forecast)
+
 What a store chain needs to plan the next six months. Built with BigQuery, Dataform and a tested Airflow job.
 
-**[Credit risk scorecard](https://github.com/Iliya-Valizadeh/credit-risk-scorecard)**<br>
+### [Credit risk scorecard](https://github.com/Iliya-Valizadeh/credit-risk-scorecard)
+
 Ranks loan applicants by risk and turns the score into a real probability. I saved my final choice in git before I looked at the test results.
 
-**[Bank report question answering](https://github.com/Iliya-Valizadeh/bank-filings-rag)**<br>
+### [Bank report question answering](https://github.com/Iliya-Valizadeh/bank-filings-rag)
+
 Ask about an annual report from RBC, TD or BMO and see the page behind the answer. I ran {{ bank_filings_rag.n_lookalike }} lookalike questions to fool it and none got a wrong checked answer.
 
 ## About me
