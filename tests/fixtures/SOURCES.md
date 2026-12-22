@@ -5,7 +5,7 @@ exact copy of that repo's file at the commit named here, on its `main` branch. T
 refresh a fixture, copy the file again from a newer commit and update the commit
 here; nothing else in the tests needs to change unless the file's shape changed too.
 
-- `bank-filings-rag` at `ccb5875811cadb7a41bf6b85727588496ab9b78a`: `CLAIMS.md` `reports/metrics.json` `reports/retrieval_test_v2.json` `reports/question_counts.json`
+- `bank-filings-rag` at `0ed6c60b1ae90eec73b660c3116e2da48e80e913`: `CLAIMS.md` `reports/metrics.json` `reports/retrieval_test_v2.json` `reports/question_counts.json` `reports/router_test.json`
 - `bank-var-backtest` at `cca4b0865fadb96c94d35afeccde7f7550ac09b3`: `CLAIMS.md` `reports/metrics.json`
 - `credit-risk-scorecard` at `389d1a45a51ed068c1f3f59a4aaaec65a1f032ff`: `CLAIMS.md` `reports/metrics.json` `reports/v2_final.json`
 - `household-credit-stress` at `06635bc8c5bec1d7ddd4996369fd11fef620f69a`: `CLAIMS.md` `reports/metrics.json` `reports/ledger_score.json`
