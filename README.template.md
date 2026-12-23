@@ -3,7 +3,8 @@
 **I publish forecasts before the real numbers come out, then score them where anyone can check.**
 
 My October 2026 forecast for Canadian home improvement stores came within {{ retail_demand_forecast.live_miss }}% of the
-real number. I posted it the day before Statistics Canada released the figure. Another
+real number. I posted it the day before Statistics Canada released the figure. It came from a
+simple seasonal rule, because my bigger model does worse on that one series. Another
 {{ retail_demand_forecast.posted }} forecasts for {{ retail_demand_forecast.series }} retail series are public now, along with {{ household_credit_stress.live_written }} for mortgage
 arrears. Each one gets checked when its month arrives. On December 22, 2026 I also started
 publishing a daily 99% Value at Risk (VaR), a loss limit, for a book of stocks, bonds,
@@ -19,19 +20,23 @@ and the daily market record has only just begun.
 - [Mortgage arrears record](https://github.com/Iliya-Valizadeh/household-credit-stress/blob/main/ledger/forecasts.csv)
 - [Daily market risk record](https://github.com/Iliya-Valizadeh/bank-var-backtest/tree/main/reports/live)
 
-## Start with these four
+## Start with these five
 
 ### [Market risk models](https://github.com/Iliya-Valizadeh/bank-var-backtest)
 
-Prices a sold S&P 500 option, a swap and a currency forward, then tests four VaR models on {{ bank_var_backtest.option_days }} days. Losses passed the delta model's limit {{ bank_var_backtest.option_delta }} times, against {{ bank_var_backtest.option_expected }} expected. Pricing the whole book again brought that to {{ bank_var_backtest.option_full }}, which passes the Kupiec test.
+Prices a sold S&P 500 option, a swap and a currency forward, then tests four VaR models on {{ bank_var_backtest.option_days }} days. Losses passed the delta model's limit {{ bank_var_backtest.option_delta }} times, against {{ bank_var_backtest.option_expected }} expected. Full revaluation, which prices every position again, brought that to {{ bank_var_backtest.option_full }}, which passes the Kupiec test but not Christoffersen's, because the losses still come in groups.
 
 ### [Store sales forecasts](https://github.com/Iliya-Valizadeh/retail-demand-forecast)
 
-What a store chain needs to plan the next six months. Built with BigQuery, Dataform and a tested Airflow job.
+What a store chain needs to plan the next six months. In past data, one shared model missed by {{ retail_demand_forecast.model_miss }}% on average over {{ retail_demand_forecast.series }} series, against {{ retail_demand_forecast.simple_miss }}% for repeating last year's month. Built with BigQuery, Dataform and a tested Airflow job.
 
 ### [Credit risk scorecard](https://github.com/Iliya-Valizadeh/credit-risk-scorecard)
 
 Ranks loan applicants by risk and turns the score into a real probability. I saved my final choice in git before I looked at the test results.
+
+### [Default forecasts of Canadian banks](https://github.com/Iliya-Valizadeh/pillar3-pd-backtest)
+
+Checks the probability of default (PD) that five Canadian banks gave each group of borrowers against the defaults that followed. It covers {{ pillar3_pd_backtest.bands }} retail and {{ pillar3_pd_backtest.business_bands }} business PD bands, all from public Pillar 3 reports.
 
 ### [Bank report question answering](https://github.com/Iliya-Valizadeh/bank-filings-rag)
 

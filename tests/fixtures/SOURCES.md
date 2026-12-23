@@ -7,12 +7,12 @@ here; nothing else in the tests needs to change unless the file's shape changed 
 
 - `bank-filings-rag` at `0ed6c60b1ae90eec73b660c3116e2da48e80e913`: `CLAIMS.md` `reports/metrics.json` `reports/retrieval_test_v2.json` `reports/question_counts.json` `reports/router_test.json`
 - `bank-var-backtest` at `7598bf1fa067aa9992bf8eea69c95004246a93f1`: `CLAIMS.md` `reports/multi_asset.json` `reports/agent_test.json` `reports/options_book.json`
-- `credit-risk-scorecard` at `eaf3c60616838b2989b624cd7f5453a9a786694e`: `CLAIMS.md` `reports/metrics.json` `reports/v2_final.json` `reports/full_final.json`
+- `credit-risk-scorecard` at `b7b7493bdfaea08c9b93da70cbd1a3aa37f5c0b2`: `CLAIMS.md` `reports/metrics.json` `reports/v2_final.json` `reports/full_final.json` `reports/rate_leak.json`
 - `household-credit-stress` at `06635bc8c5bec1d7ddd4996369fd11fef620f69a`: `CLAIMS.md` `reports/metrics.json` `reports/ledger_score.json`
-- `loan-vintage-monitor` at `c361773f8112b3b1547e12c74adeb8c2bc8bb3e0`: `CLAIMS.md` `reports/metrics.json`
+- `loan-vintage-monitor` at `aac310ad0f26dd2233fcc68b1e3f7374150faaac`: `CLAIMS.md` `reports/metrics.json`
 - `nyc-rideshare-congestion` at `0d1c972e3aaaac686952f9106c6e07a99b14e937`: `CLAIMS.md` `reports/extended.json`
-- `pillar3-pd-backtest` at `7df678482c594aae6a6b609bcf0a23f61df339bd`: `CLAIMS.md` `reports/backtest_summary.json`
-- `retail-demand-forecast` at `0df952bac97b9dabebbd88b5c7e396bcc0d34abc`: `CLAIMS.md` `live_check.json` `live_scores.json`
+- `pillar3-pd-backtest` at `46884be0dbb3d61700f89510f717cfbf1dde3719`: `CLAIMS.md` `reports/backtest_summary.json` `reports/wholesale_summary.json`
+- `retail-demand-forecast` at `0df952bac97b9dabebbd88b5c7e396bcc0d34abc`: `CLAIMS.md` `live_check.json` `live_scores.json` `results_global.json`
 - `second-look` at `09792d4eb2516ff41600fc732f569edcba776729`: `CLAIMS.md` `reports/metrics.json`
 
 All nine are used by `projects.toml`.

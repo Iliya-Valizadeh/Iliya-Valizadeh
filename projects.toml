@@ -41,6 +41,20 @@ decimals = 1
 absolute = true
 
 [[project.number]]
+id = "retail_demand_forecast.model_miss"
+file = "results_global.json"
+path = "all_series_full_24_origins.Global gradient boosting.mean_mape_pct"
+row = "350 series, Shared model: average miss, all 24; simple rule; latest 12; simple rule"
+decimals = 2
+
+[[project.number]]
+id = "retail_demand_forecast.simple_miss"
+file = "results_global.json"
+path = "all_series_full_24_origins.Global gradient boosting.baseline_mean_mape_pct"
+row = "350 series, Shared model: average miss, all 24; simple rule; latest 12; simple rule"
+decimals = 2
+
+[[project.number]]
 id = "retail_demand_forecast.posted"
 file = "live_scores.json"
 path = "forecasts_published"
@@ -65,7 +79,9 @@ that score into a probability. It uses the public Home Credit data from Kaggle.
 finding = """
 I weighted the rare class, and the raw probabilities came out far too high. A check
 without the weighting shows it barely moved the ranking, and that model was already
-calibrated, so the weighting was not needed. Taking gender out of the model narrowed
+calibrated, so the weighting was not needed. Training again without the loan's own
+interest rate cost very little, so the score does not rest on a price the lender set.
+Taking gender out of the model narrowed
 the gap in declines between men and women but did not close it, because other inputs
 still carry gender.
 """
@@ -75,8 +91,16 @@ How well it ranks risky applicants above safe ones
 {{ credit_risk_scorecard.full_auc }} (interval {{ credit_risk_scorecard.full_auc_lo }} to
 {{ credit_risk_scorecard.full_auc_hi }}) with each person's full loan history, up from
 {{ credit_risk_scorecard.v2_auc }} for version 2 and
-{{ credit_risk_scorecard.lightgbm_roc_auc }} for my first version
+{{ credit_risk_scorecard.lightgbm_roc_auc }} for my first version. One LightGBM without the
+loan's own rate, payment or length still reaches {{ credit_risk_scorecard.no_rate_auc }}
 """
+
+[[project.number]]
+id = "credit_risk_scorecard.no_rate_auc"
+file = "reports/rate_leak.json"
+path = "without_rate.roc_auc.without_rate"
+row = "One LightGBM with and without this loan's rate, payment and length: test ROC-AUC with 95% interval"
+decimals = 3
 
 [[project.number]]
 id = "credit_risk_scorecard.lightgbm_roc_auc"
@@ -290,11 +314,12 @@ decimals = 0
 repo = "pillar3-pd-backtest"
 metrics_file = "reports/backtest_summary.json"
 what = """
-Tests the default rates that five big Canadian banks predicted for each group of retail
-borrowers against the defaults they later reported, using public Pillar 3 table CR9.
+Tests the default rates that five big Canadian banks predicted for each group of
+borrowers, retail and business, against the defaults they later reported, using public
+Pillar 3 table CR9.
 """
 finding = """
-Many bands look too optimistic, yet most portfolios had fewer defaults than predicted
+Many retail bands look too optimistic, yet most portfolios had fewer defaults than predicted
 overall. The red bands sit inside portfolios that are conservative in total. It does
 not rank the banks.
 """
@@ -302,8 +327,23 @@ headline = """
 Fiscal 2025, {{ pillar3_pd_backtest.bands }} retail PD bands tested: {{ pillar3_pd_backtest.red }} red and
 {{ pillar3_pd_backtest.amber }} amber, against about {{ pillar3_pd_backtest.expected }} expected by chance if every
 PD were right. Defaults are not independent, so the chance count is really higher.
-In {{ pillar3_pd_backtest.fewer }} of {{ pillar3_pd_backtest.portfolios }} portfolios, defaults came in below the PDs
+In {{ pillar3_pd_backtest.fewer }} of {{ pillar3_pd_backtest.portfolios }} portfolios, defaults came in below the PDs.
+Of {{ pillar3_pd_backtest.business_bands }} business bands, {{ pillar3_pd_backtest.business_green }} are green
 """
+
+[[project.number]]
+id = "pillar3_pd_backtest.business_bands"
+file = "reports/wholesale_summary.json"
+path = "2025.all.bands_tested"
+row = "Business PD bands tested, fiscal 2025"
+decimals = 0
+
+[[project.number]]
+id = "pillar3_pd_backtest.business_green"
+file = "reports/wholesale_summary.json"
+path = "2025.all.green"
+row = "Green business bands, fiscal 2025"
+decimals = 0
 
 [[project.number]]
 id = "pillar3_pd_backtest.bands"
@@ -352,6 +392,8 @@ quarter.
 finding = """
 LightGBM looked better in time and no better out of time. ROC-AUC and the score drift
 stayed calm, but the calibration slipped, so those two would not have raised an alarm.
+A standard test flagged most quarters. It flagged none once I allowed for loans that
+default together, the way Basel's capital formula does.
 """
 headline = """
 Out of time, ROC-AUC is {{ loan_vintage_monitor.scorecard_oot }} for the scorecard and
