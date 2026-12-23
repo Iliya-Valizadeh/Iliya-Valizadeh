@@ -6,8 +6,8 @@ My October 2026 forecast for Canadian home improvement stores came within {{ ret
 real number. I posted it the day before Statistics Canada released the figure. Another
 {{ retail_demand_forecast.posted }} forecasts for {{ retail_demand_forecast.series }} retail series are public now, along with {{ household_credit_stress.live_written }} for mortgage
 arrears. Each one gets checked when its month arrives. On December 22, 2026 I also started
-publishing a daily loss limit for a book of stocks, bonds, currencies and commodities, before
-the market opens.
+publishing a daily 99% Value at Risk (VaR), a loss limit, for a book of stocks, bonds,
+currencies and commodities before the market opens.
 
 I work this way because a business has to plan before it knows the answer. The dates are
 in git, so I cannot change a guess afterwards without it showing.
@@ -19,7 +19,11 @@ and the daily market record has only just begun.
 - [Mortgage arrears record](https://github.com/Iliya-Valizadeh/household-credit-stress/blob/main/ledger/forecasts.csv)
 - [Daily market risk record](https://github.com/Iliya-Valizadeh/bank-var-backtest/tree/main/reports/live)
 
-## Start with these three
+## Start with these four
+
+### [Market risk models](https://github.com/Iliya-Valizadeh/bank-var-backtest)
+
+Prices a sold S&P 500 option, a swap and a currency forward, then tests four VaR models on {{ bank_var_backtest.option_days }} days. Losses passed the delta model's limit {{ bank_var_backtest.option_delta }} times, against {{ bank_var_backtest.option_expected }} expected. Pricing the whole book again brought that to {{ bank_var_backtest.option_full }}, which passes the Kupiec test.
 
 ### [Store sales forecasts](https://github.com/Iliya-Valizadeh/retail-demand-forecast)
 

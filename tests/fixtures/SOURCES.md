@@ -6,7 +6,7 @@ refresh a fixture, copy the file again from a newer commit and update the commit
 here; nothing else in the tests needs to change unless the file's shape changed too.
 
 - `bank-filings-rag` at `0ed6c60b1ae90eec73b660c3116e2da48e80e913`: `CLAIMS.md` `reports/metrics.json` `reports/retrieval_test_v2.json` `reports/question_counts.json` `reports/router_test.json`
-- `bank-var-backtest` at `3ce1eca5889a97201bfe777f2d50388223f20c79`: `CLAIMS.md` `reports/multi_asset.json` `reports/agent_test.json`
+- `bank-var-backtest` at `7598bf1fa067aa9992bf8eea69c95004246a93f1`: `CLAIMS.md` `reports/multi_asset.json` `reports/agent_test.json` `reports/options_book.json`
 - `credit-risk-scorecard` at `eaf3c60616838b2989b624cd7f5453a9a786694e`: `CLAIMS.md` `reports/metrics.json` `reports/v2_final.json` `reports/full_final.json`
 - `household-credit-stress` at `06635bc8c5bec1d7ddd4996369fd11fef620f69a`: `CLAIMS.md` `reports/metrics.json` `reports/ledger_score.json`
 - `loan-vintage-monitor` at `c361773f8112b3b1547e12c74adeb8c2bc8bb3e0`: `CLAIMS.md` `reports/metrics.json`
