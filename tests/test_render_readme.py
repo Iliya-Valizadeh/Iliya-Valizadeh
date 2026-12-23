@@ -232,11 +232,11 @@ def test_render_matches_committed_readme() -> None:
     committed = (ROOT / "README.md").read_text(encoding="utf-8")
     assert rendered == committed
     assert sources == {
-        "retail-demand-forecast": "0ed979d2b5b2e94f9f5b0dfe835806345d67a219",
+        "retail-demand-forecast": "0df952bac97b9dabebbd88b5c7e396bcc0d34abc",
         "credit-risk-scorecard": "eaf3c60616838b2989b624cd7f5453a9a786694e",
-        "nyc-rideshare-congestion": "9a88bb4e8fb89779eea5d0efb8ef1703be7d5bee",
+        "nyc-rideshare-congestion": "0d1c972e3aaaac686952f9106c6e07a99b14e937",
         "bank-filings-rag": "0ed6c60b1ae90eec73b660c3116e2da48e80e913",
-        "bank-var-backtest": "cca4b0865fadb96c94d35afeccde7f7550ac09b3",
+        "bank-var-backtest": "3ce1eca5889a97201bfe777f2d50388223f20c79",
         "second-look": "09792d4eb2516ff41600fc732f569edcba776729",
         "household-credit-stress": "06635bc8c5bec1d7ddd4996369fd11fef620f69a",
         "pillar3-pd-backtest": "7df678482c594aae6a6b609bcf0a23f61df339bd",
