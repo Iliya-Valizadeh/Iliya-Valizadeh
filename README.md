@@ -24,7 +24,7 @@ and the daily market record has only just begun.
 
 ### [Market risk models](https://github.com/Iliya-Valizadeh/bank-var-backtest)
 
-Prices a sold S&P 500 option, a swap and a currency forward, then tests four VaR models on 4,604 days. Losses passed the delta model's limit 167 times, against 46 expected. Full revaluation, which prices every position again, brought that to 44, which passes the Kupiec test but not Christoffersen's, because the losses still come in groups.
+Prices a sold S&P 500 option, a swap and a currency forward, then tests four VaR models on 4,604 days. Losses passed the delta model's limit 167 times, against 46 expected. Full revaluation, which prices every position again, brought that to 44, which passes the Kupiec test but not Christoffersen's, because the losses still come in groups. It also works out the capital that OSFI, Canada's bank regulator, would ask for and the loss in the Fed's 2026 market shock. R gets the same capital.
 
 ### [Store sales forecasts](https://github.com/Iliya-Valizadeh/retail-demand-forecast)
 
@@ -51,7 +51,7 @@ I'm in my third year of Data Science at York University in Toronto (BSc, co-op),
 Last summer I worked as a data science researcher there. I turned a weekly Excel job into a short Python script and built a Tableau dashboard the team still uses.
 
 I'm looking for a Winter 2027 internship, or a Summer 2027 internship or co-op, in data
-science, data engineering or risk. I work in Python, SQL, TensorFlow, LightGBM, BigQuery, Airflow,
+science, data engineering or risk. I work in Python, SQL, R, TensorFlow, LightGBM, BigQuery, Airflow,
 Databricks, DuckDB and Tableau.
 
 ## All projects
@@ -79,7 +79,7 @@ and only if that repo's `CLAIMS.md` lists them.
 - [retail-search-ranking](https://github.com/Iliya-Valizadeh/retail-search-ranking): ranks products for real shopping queries with keyword match, sentence embeddings and a LightGBM ranker, then sorts the queries it gets wrong by cause. Negation such as "laptop not chromebook" is the biggest group.
 - [ab-testing-toolkit](https://github.com/Iliya-Valizadeh/ab-testing-toolkit): small tested tools for reading A/B tests, then a real retail email experiment read end to end, with a holdout check for customers the email was not aimed at.
 - The third version of [credit-risk-scorecard](https://github.com/Iliya-Valizadeh/credit-risk-scorecard): it reads each person's full loan history. I committed my choice of model to git before I scored the test part. It also has a quick check that tells me in seconds if a new group of features is worth keeping.
-- [sba-loan-losses](https://github.com/Iliya-Valizadeh/sba-loan-losses): how much a bank should set aside for US small business loans under IFRS 9 and CECL, tested on ten years the model never saw. It ranks the loans well and sets aside too much, and the page shows both. A Tableau dashboard shows which loans lose the most.
+- [sba-loan-losses](https://github.com/Iliya-Valizadeh/sba-loan-losses): how much a bank should set aside for US small business loans under IFRS 9 and CECL, tested on ten years the model never saw. It ranks the loans well and sets aside too much, and the page shows both. It also runs the Fed's 2026 recession on them, with the three versions that failed first. A Tableau dashboard shows which loans lose the most.
 - A PyTorch network as a challenger in [credit-risk-scorecard](https://github.com/Iliya-Valizadeh/credit-risk-scorecard). LightGBM still ranks better.
 - An agent loop in [bank-filings-rag](https://github.com/Iliya-Valizadeh/bank-filings-rag) that runs on a local model and refuses any answer whose page citations do not check out.
 
