@@ -5,15 +5,19 @@
 My October 2026 forecast for Canadian home improvement stores came within {{ retail_demand_forecast.live_miss }}% of the
 real number. I posted it the day before Statistics Canada released the figure. Another
 {{ retail_demand_forecast.posted }} forecasts for {{ retail_demand_forecast.series }} retail series are public now, along with {{ household_credit_stress.live_written }} for mortgage
-arrears. Each one gets checked when its month arrives.
+arrears. Each one gets checked when its month arrives. On December 22, 2026 I also started
+publishing a daily loss limit for a book of stocks, bonds, currencies and commodities, before
+the market opens.
 
 I work this way because a business has to plan before it knows the answer. The dates are
 in git, so I cannot change a guess afterwards without it showing.
 
-It is still early. One month of store sales and {{ household_credit_stress.live_scored }} arrears forecasts are scored so far.
+It is still early. One month of store sales and {{ household_credit_stress.live_scored }} arrears forecasts are scored so far,
+and the daily market record has only just begun.
 
 - [Store sales record, every store type and province](https://github.com/Iliya-Valizadeh/retail-demand-forecast/blob/main/published_all_series.csv)
 - [Mortgage arrears record](https://github.com/Iliya-Valizadeh/household-credit-stress/blob/main/ledger/forecasts.csv)
+- [Daily market risk record](https://github.com/Iliya-Valizadeh/bank-var-backtest/tree/main/reports/live)
 
 ## Start with these three
 
@@ -53,7 +57,7 @@ and only if that repo's `CLAIMS.md` lists them.
 - [retail-search-ranking](https://github.com/Iliya-Valizadeh/retail-search-ranking): ranks products for real shopping queries with keyword match, sentence embeddings and a LightGBM ranker, then sorts the queries it gets wrong by cause. Negation such as "laptop not chromebook" is the biggest group.
 - [ab-testing-toolkit](https://github.com/Iliya-Valizadeh/ab-testing-toolkit): small tested tools for reading A/B tests, then a real retail email experiment read end to end, with a holdout check for customers the email was not aimed at.
 - The third version of [credit-risk-scorecard](https://github.com/Iliya-Valizadeh/credit-risk-scorecard): it reads each person's full loan history. I committed my choice of model to git before I scored the test part. It also has a quick check that tells me in seconds if a new group of features is worth keeping.
-- [sba-loan-losses](https://github.com/Iliya-Valizadeh/sba-loan-losses): which small business loans lose the most money. The same summaries are built in DuckDB, in a Delta Lake table and in PySpark, and the three versions are checked against each other.
+- [sba-loan-losses](https://github.com/Iliya-Valizadeh/sba-loan-losses): how much a bank should set aside for US small business loans under IFRS 9 and CECL, tested on ten years the model never saw. It ranks the loans well and sets aside too much, and the page shows both. A Tableau dashboard shows which loans lose the most.
 - A PyTorch network as a challenger in [credit-risk-scorecard](https://github.com/Iliya-Valizadeh/credit-risk-scorecard). LightGBM still ranks better.
 - An agent loop in [bank-filings-rag](https://github.com/Iliya-Valizadeh/bank-filings-rag) that runs on a local model and refuses any answer whose page citations do not check out.
 

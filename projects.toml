@@ -228,44 +228,82 @@ decimals = 0
 
 [[project]]
 repo = "bank-var-backtest"
-metrics_file = "reports/metrics.json"
+metrics_file = "reports/multi_asset.json"
 what = """
-Daily value at risk for six Canadian bank stocks, with and without a Canada bond,
-tested against the losses that followed. Four models, 2012 to 2026.
+Publishes a 99% one-day loss limit every weekday before the market opens, for a book of
+bank stocks, US stocks, a bond, currencies, gold and commodities. Each limit is scored
+against the real day. Four models are tested on 2008 to 2026.
 """
 finding = """
-The simple normal model breaks its own limit far more often than it should. A
-GARCH-filtered model avoids bunched misses and red-zone windows, but its miss count
-is still above what a 99% VaR allows.
+A US dollar price feed was a day late. On the late prices the main model looked like it
+passed the test. On the right ones it just misses. I also built an AI agent that checks
+prices for errors. Fixed rules found more of them, but raised far more false alarms.
 """
 headline = """
-Over the whole test period, a 99% VaR should be exceeded about {{ bank_var_backtest.expected }} times.
-For the bank stocks, historical simulation was exceeded {{ bank_var_backtest.hs250 }} times, a normal model
-{{ bank_var_backtest.normal250 }}, and a GARCH-filtered model {{ bank_var_backtest.fhs500 }}
+Over {{ bank_var_backtest.days }} days, a 99% limit should be broken about {{ bank_var_backtest.expected }} times.
+The GARCH model broke it {{ bank_var_backtest.fhs500 }} times and a simple normal model {{ bank_var_backtest.normal250 }}.
+The agent found {{ bank_var_backtest.agent_found }} of {{ bank_var_backtest.planted }} planted errors
+with {{ bank_var_backtest.agent_false }} false alarm. Fixed rules found {{ bank_var_backtest.rules_found }} with {{ bank_var_backtest.rules_false }}
 """
+
+[[project.number]]
+id = "bank_var_backtest.days"
+path = "scored_days"
+row = "Seven assets: days scored"
+decimals = 0
+thousands = true
 
 [[project.number]]
 id = "bank_var_backtest.expected"
-path = "backtest.books.banks.models.hs250.expected"
-row = "Exceptions expected at 99%"
+path = "models.fhs500.expected"
+row = "Seven assets: bad days expected"
 decimals = 1
 
 [[project.number]]
-id = "bank_var_backtest.hs250"
-path = "backtest.books.banks.models.hs250.exceptions"
-row = "Banks, historical 250"
+id = "bank_var_backtest.fhs500"
+path = "models.fhs500.exceptions"
+row = "Seven assets, GARCH filtered 500"
 decimals = 0
 
 [[project.number]]
 id = "bank_var_backtest.normal250"
-path = "backtest.books.banks.models.normal250.exceptions"
-row = "Banks, normal 250"
+path = "models.normal250.exceptions"
+row = "Seven assets, normal 250"
 decimals = 0
 
 [[project.number]]
-id = "bank_var_backtest.fhs500"
-path = "backtest.books.banks.models.fhs500.exceptions"
-row = "Banks, GARCH filtered 500"
+id = "bank_var_backtest.agent_found"
+file = "reports/agent_test.json"
+path = "agent.found"
+row = "Agent: errors found, planted, false alarms"
+decimals = 0
+
+[[project.number]]
+id = "bank_var_backtest.planted"
+file = "reports/agent_test.json"
+path = "agent.planted"
+row = "Agent: errors found, planted, false alarms"
+decimals = 0
+
+[[project.number]]
+id = "bank_var_backtest.agent_false"
+file = "reports/agent_test.json"
+path = "agent.false_alarms"
+row = "Agent: errors found, planted, false alarms"
+decimals = 0
+
+[[project.number]]
+id = "bank_var_backtest.rules_found"
+file = "reports/agent_test.json"
+path = "rules.found"
+row = "Fixed rules: errors found, planted, false alarms"
+decimals = 0
+
+[[project.number]]
+id = "bank_var_backtest.rules_false"
+file = "reports/agent_test.json"
+path = "rules.false_alarms"
+row = "Fixed rules: errors found, planted, false alarms"
 decimals = 0
 
 [[project]]
