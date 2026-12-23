@@ -42,6 +42,9 @@ Checks the probability of default (PD) that five Canadian banks gave each group 
 
 Ask about an annual report from RBC, TD or BMO and see the page behind the answer. I ran 126 lookalike questions to fool it and none got a wrong checked answer.
 
+I also keep [a list of my models](docs/models.md) with the fields a Canadian bank has to track, and it says
+which ones not to trust.
+
 ## About me
 
 I'm in my third year of Data Science at York University in Toronto (BSc, co-op), and I graduate in April 2028.

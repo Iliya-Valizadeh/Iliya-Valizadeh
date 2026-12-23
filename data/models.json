@@ -1,0 +1,35 @@
+{
+  "m1": {
+    "days": 4613,
+    "limit_passed": 61,
+    "expected": 46.1,
+    "from": "bank-var-backtest: reports/multi_asset.json, models.fhs500"
+  },
+  "m2": {
+    "days": 4604,
+    "limit_passed": 44,
+    "expected": 46.0,
+    "from": "bank-var-backtest: reports/desk.json"
+  },
+  "m3": {
+    "test_applicants": 61503,
+    "from": "credit-risk-scorecard: CLAIMS.md"
+  },
+  "m4": {
+    "expected_billions": 10.1,
+    "real_billions": 7.0,
+    "from": "sba-loan-losses: reports/expected_loss.json, ten_test_years_total_m"
+  },
+  "m7": {
+    "series": 350,
+    "miss_pct": 5.67,
+    "simple_rule_miss_pct": 7.01,
+    "from": "retail-demand-forecast: results_global.json"
+  },
+  "m8": {
+    "cases": 48,
+    "found": 27,
+    "planted": 35,
+    "from": "bank-var-backtest: docs/data_agent.md"
+  }
+}
