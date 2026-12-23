@@ -18,3 +18,9 @@ years, dates and version numbers are skipped. To skip one line by hand, add the 
 
 | Claim | Value | Source | Command |
 |---|---|---|---|
+| Models page, M1: days, limit passed, expected | 4,613, 61, 46 | `data/models.json#m1` | `make multi` in that repo |
+| Models page, M2: days, limit passed, expected | 4,604, 44, 46 | `data/models.json#m2` | `make desk` in that repo |
+| Models page, M3: applicants in the test part | 61,503 | `data/models.json#m3` | see that repo |
+| Models page, M4: expected and real loss over ten years, billions | 10.1, 7.0 | `data/models.json#m4` | `python src/expected_loss.py --test` in that repo |
+| Models page, M7: series, average miss, simple rule | 350, 5.67%, 7.01% | `data/models.json#m7` | `python global_model.py` in that repo |
+| Models page, M8: cases, errors found, errors planted | 48, 27, 35 | `data/models.json#m8` | `make agent` in that repo |
