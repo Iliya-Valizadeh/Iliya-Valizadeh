@@ -230,34 +230,49 @@ decimals = 0
 repo = "bank-var-backtest"
 metrics_file = "reports/multi_asset.json"
 what = """
-Publishes a 99% one-day loss limit every weekday before the market opens, for a book of
-bank stocks, US stocks, a bond, currencies, gold and commodities. Each limit is scored
-against the real day. Four models are tested on 2008 to 2026.
+Prices a sold S&P 500 option, a swap and a currency forward each day and tests four Value
+at Risk models on the book. A second book of stocks, a bond, currencies, gold and
+commodities gets a new 99% limit every weekday before the market opens.
 """
 finding = """
-A US dollar price feed was a day late. On the late prices the main model looked like it
-passed the test. On the right ones it just misses. I also built an AI agent that checks
-prices for errors. Fixed rules found more of them, but raised far more false alarms.
+A model that only looks at delta misses most of the risk in the option. Pricing the whole
+book again fixes the count, but the bad days still bunch together. A US dollar price feed
+was also a day late, and fixing it changed which models pass on the second book.
 """
 headline = """
-Over {{ bank_var_backtest.days }} days, a 99% limit should be broken about {{ bank_var_backtest.expected }} times.
-The GARCH model broke it {{ bank_var_backtest.fhs500 }} times and a simple normal model {{ bank_var_backtest.normal250 }}.
-The agent found {{ bank_var_backtest.agent_found }} of {{ bank_var_backtest.planted }} planted errors
-with {{ bank_var_backtest.agent_false }} false alarm. Fixed rules found {{ bank_var_backtest.rules_found }} with {{ bank_var_backtest.rules_false }}
+On the options book, over {{ bank_var_backtest.option_days }} days, a 99% limit should be broken about {{ bank_var_backtest.option_expected }} times.
+The delta model broke it {{ bank_var_backtest.option_delta }} times and full pricing {{ bank_var_backtest.option_full }}.
+On the second book the GARCH model broke it {{ bank_var_backtest.fhs500 }} times and a simple normal model {{ bank_var_backtest.normal250 }}
 """
 
 [[project.number]]
-id = "bank_var_backtest.days"
+id = "bank_var_backtest.option_days"
+file = "reports/options_book.json"
 path = "scored_days"
-row = "Seven assets: days scored"
+row = "Options book: days scored"
 decimals = 0
 thousands = true
 
 [[project.number]]
-id = "bank_var_backtest.expected"
-path = "models.fhs500.expected"
-row = "Seven assets: bad days expected"
-decimals = 1
+id = "bank_var_backtest.option_expected"
+file = "reports/options_book.json"
+path = "models.full.expected"
+row = "Options book: bad days expected"
+decimals = 0
+
+[[project.number]]
+id = "bank_var_backtest.option_delta"
+file = "reports/options_book.json"
+path = "models.delta.exceptions"
+row = "Options book, [delta](docs/glossary.md#delta) only: bad days, Kupiec p, bunching p, most in 250 days, red-zone days"
+decimals = 0
+
+[[project.number]]
+id = "bank_var_backtest.option_full"
+file = "reports/options_book.json"
+path = "models.full_scaled.exceptions"
+row = "Options book, full pricing scaled"
+decimals = 0
 
 [[project.number]]
 id = "bank_var_backtest.fhs500"
@@ -269,41 +284,6 @@ decimals = 0
 id = "bank_var_backtest.normal250"
 path = "models.normal250.exceptions"
 row = "Seven assets, normal 250"
-decimals = 0
-
-[[project.number]]
-id = "bank_var_backtest.agent_found"
-file = "reports/agent_test.json"
-path = "agent.found"
-row = "Agent: errors found, planted, false alarms"
-decimals = 0
-
-[[project.number]]
-id = "bank_var_backtest.planted"
-file = "reports/agent_test.json"
-path = "agent.planted"
-row = "Agent: errors found, planted, false alarms"
-decimals = 0
-
-[[project.number]]
-id = "bank_var_backtest.agent_false"
-file = "reports/agent_test.json"
-path = "agent.false_alarms"
-row = "Agent: errors found, planted, false alarms"
-decimals = 0
-
-[[project.number]]
-id = "bank_var_backtest.rules_found"
-file = "reports/agent_test.json"
-path = "rules.found"
-row = "Fixed rules: errors found, planted, false alarms"
-decimals = 0
-
-[[project.number]]
-id = "bank_var_backtest.rules_false"
-file = "reports/agent_test.json"
-path = "rules.false_alarms"
-row = "Fixed rules: errors found, planted, false alarms"
 decimals = 0
 
 [[project]]

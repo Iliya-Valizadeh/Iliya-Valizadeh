@@ -236,7 +236,7 @@ def test_render_matches_committed_readme() -> None:
         "credit-risk-scorecard": "eaf3c60616838b2989b624cd7f5453a9a786694e",
         "nyc-rideshare-congestion": "0d1c972e3aaaac686952f9106c6e07a99b14e937",
         "bank-filings-rag": "0ed6c60b1ae90eec73b660c3116e2da48e80e913",
-        "bank-var-backtest": "3ce1eca5889a97201bfe777f2d50388223f20c79",
+        "bank-var-backtest": "7598bf1fa067aa9992bf8eea69c95004246a93f1",
         "second-look": "09792d4eb2516ff41600fc732f569edcba776729",
         "household-credit-stress": "06635bc8c5bec1d7ddd4996369fd11fef620f69a",
         "pillar3-pd-backtest": "7df678482c594aae6a6b609bcf0a23f61df339bd",
