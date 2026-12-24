@@ -1,11 +1,11 @@
 {
   "bank-filings-rag": "0ed6c60b1ae90eec73b660c3116e2da48e80e913",
-  "bank-var-backtest": "23adb83c694354445bbb579821ae4776ed6ae15a",
-  "credit-risk-scorecard": "b7b7493bdfaea08c9b93da70cbd1a3aa37f5c0b2",
+  "bank-var-backtest": "11b8a2b985dea1a31a408eed8cfd81b1cf4db407",
+  "credit-risk-scorecard": "6332bd8d44c638781b88eeb4ad8c660516bc9a02",
   "household-credit-stress": "06635bc8c5bec1d7ddd4996369fd11fef620f69a",
   "loan-vintage-monitor": "aac310ad0f26dd2233fcc68b1e3f7374150faaac",
   "nyc-rideshare-congestion": "0d1c972e3aaaac686952f9106c6e07a99b14e937",
-  "pillar3-pd-backtest": "46884be0dbb3d61700f89510f717cfbf1dde3719",
+  "pillar3-pd-backtest": "1861d97c45deab658515ea0a1f2f5e8d5ca933fe",
   "retail-demand-forecast": "0df952bac97b9dabebbd88b5c7e396bcc0d34abc",
   "second-look": "09792d4eb2516ff41600fc732f569edcba776729"
 }
