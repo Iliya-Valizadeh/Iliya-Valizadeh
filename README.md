@@ -26,6 +26,8 @@ and the daily market record has only just begun.
 
 Prices a sold S&P 500 option, a swap and a currency forward, then tests four VaR models on 4,604 days. Losses passed the delta model's limit 167 times, against 46 expected. Full revaluation, which prices every position again, brought that to 44, which passes the Kupiec test but not Christoffersen's, because the losses still come in groups. It also works out the capital that OSFI, Canada's bank regulator, would ask for and the loss in the Fed's 2026 market shock. R gets the same capital.
 
+I also taught one model on 64 markets and tested it against GARCH, the usual model. The test plan was public first and the test ran once, on 2010 to 2026. The loss was 5.1% lower.
+
 ### [Store sales forecasts](https://github.com/Iliya-Valizadeh/retail-demand-forecast)
 
 What a store chain needs to plan the next six months. In past data, one shared model missed by 5.67% on average over 350 series, against 7.01% for repeating last year's month. Built with BigQuery, Dataform and a tested Airflow job.

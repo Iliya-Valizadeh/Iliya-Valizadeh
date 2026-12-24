@@ -31,5 +31,11 @@
     "found": 27,
     "planted": 35,
     "from": "bank-var-backtest: docs/data_agent.md"
+  },
+  "m9": {
+    "markets": 64,
+    "days": 4321,
+    "loss_vs_garch_pct": -5.1,
+    "from": "bank-var-backtest: reports/study/summary.json and docs/study_plan.md"
   }
 }

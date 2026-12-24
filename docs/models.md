@@ -15,6 +15,7 @@ This is my own list in that form. These are student projects on public data. No 
 | M6 | [Mortgage arrears forecast](https://github.com/Iliya-Valizadeh/household-credit-stress) | Medium | Published before the real number, then scored | A simpler rule is as good | Runs with each release |
 | M7 | [Store sales forecast](https://github.com/Iliya-Valizadeh/retail-demand-forecast) | Medium | 350 series. Missed by 5.67%, a simple rule by 7.01% | On some single series the simple rule wins | Runs every month |
 | M8 | [Agent that checks prices](https://github.com/Iliya-Valizadeh/bank-var-backtest/blob/main/docs/data_agent.md) | Medium | 48 planted cases. Found 27 of 35 errors with 1 false alarm | Misses single wrong prices | Test only |
+| M9 | [Loss limit taught by 64 markets](https://github.com/Iliya-Valizadeh/bank-var-backtest/blob/main/docs/study_results.md) | High | 4,321 days it had not seen, scored once. Its loss was 5.1% lower than GARCH's | The lead comes from rough years. In 2022 it was level | Runs every weekday beside M1 |
 
 ## How I rate the risk
 
