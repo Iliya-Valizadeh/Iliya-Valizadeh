@@ -26,6 +26,8 @@ and the daily market record has only just begun.
 
 Prices a sold S&P 500 option, a swap and a currency forward, then tests four VaR models on {{ bank_var_backtest.option_days }} days. Losses passed the delta model's limit {{ bank_var_backtest.option_delta }} times, against {{ bank_var_backtest.option_expected }} expected. Full revaluation, which prices every position again, brought that to {{ bank_var_backtest.option_full }}, which passes the Kupiec test but not Christoffersen's, because the losses still come in groups. It also works out the capital that OSFI, Canada's bank regulator, would ask for and the loss in the Fed's 2026 market shock. R gets the same capital.
 
+I also taught one model on 64 markets and tested it against GARCH, the usual model. The test plan was public first and the test ran once, on 2010 to 2026. The loss was {{ bank_var_backtest.study_loss }}% lower.
+
 ### [Store sales forecasts](https://github.com/Iliya-Valizadeh/retail-demand-forecast)
 
 What a store chain needs to plan the next six months. In past data, one shared model missed by {{ retail_demand_forecast.model_miss }}% on average over {{ retail_demand_forecast.series }} series, against {{ retail_demand_forecast.simple_miss }}% for repeating last year's month. Built with BigQuery, Dataform and a tested Airflow job.

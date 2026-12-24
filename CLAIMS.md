@@ -24,3 +24,4 @@ years, dates and version numbers are skipped. To skip one line by hand, add the 
 | Models page, M4: expected and real loss over ten years, billions | 10.1, 7.0 | `data/models.json#m4` | `python src/expected_loss.py --test` in that repo |
 | Models page, M7: series, average miss, simple rule | 350, 5.67%, 7.01% | `data/models.json#m7` | `python global_model.py` in that repo |
 | Models page, M8: cases, errors found, errors planted | 48, 27, 35 | `data/models.json#m8` | `make agent` in that repo |
+| Models page, M9: markets, days, loss against GARCH | 64, 4,321, 5.1% | `data/models.json#m9` | `python study/summary.py reports/study` in that repo |

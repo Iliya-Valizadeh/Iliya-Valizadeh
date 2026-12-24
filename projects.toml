@@ -270,6 +270,14 @@ On the second book the GARCH model broke it {{ bank_var_backtest.fhs500 }} times
 """
 
 [[project.number]]
+id = "bank_var_backtest.study_loss"
+file = "reports/study/summary.json"
+path = "tests.garch1000.loss_change_percent"
+row = "Study, test: challenger's loss against GARCH, ends of the 95% interval"
+decimals = 1
+absolute = true
+
+[[project.number]]
 id = "bank_var_backtest.option_days"
 file = "reports/options_book.json"
 path = "scored_days"
