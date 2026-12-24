@@ -14,5 +14,8 @@ here; nothing else in the tests needs to change unless the file's shape changed 
 - `pillar3-pd-backtest` at `46884be0dbb3d61700f89510f717cfbf1dde3719`: `CLAIMS.md` `reports/backtest_summary.json` `reports/wholesale_summary.json`
 - `retail-demand-forecast` at `0df952bac97b9dabebbd88b5c7e396bcc0d34abc`: `CLAIMS.md` `live_check.json` `live_scores.json` `results_global.json`
 - `second-look` at `09792d4eb2516ff41600fc732f569edcba776729`: `CLAIMS.md` `reports/metrics.json`
+- `promo-uplift` at `ef5b802ed77686da6343c2d7ae010ebd27814ab0`: `reports/headline.json` `CLAIMS.md`
+- `customer-value` at `a4ba6bbb42e71d1440e6073afd0c3680b32c32aa`: `reports/headline.json` `CLAIMS.md`
+- `retail-search-ranking` at `0ebe335afed491e03fca97f831b4a4579ab9eaf8`: `reports/headline.json` `CLAIMS.md`
 
-All nine are used by `projects.toml`.
+All twelve are used by `projects.toml`.

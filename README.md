@@ -20,7 +20,7 @@ and the daily market record has only just begun.
 - [Mortgage arrears record](https://github.com/Iliya-Valizadeh/household-credit-stress/blob/main/ledger/forecasts.csv)
 - [Daily market risk record](https://github.com/Iliya-Valizadeh/bank-var-backtest/tree/main/reports/live)
 
-## Start with these five
+## Start with these six
 
 ### [Market risk models](https://github.com/Iliya-Valizadeh/bank-var-backtest)
 
@@ -31,6 +31,10 @@ I also taught one model on 64 markets and tested it against GARCH, the usual mod
 ### [Store sales forecasts](https://github.com/Iliya-Valizadeh/retail-demand-forecast)
 
 What a store chain needs to plan the next six months. In past data, one shared model missed by 5.67% on average over 350 series, against 7.01% for repeating last year's month. Built with BigQuery, Dataform and a tested Airflow job.
+
+### [Product search](https://github.com/Iliya-Valizadeh/retail-search-ranking)
+
+[Try it in your browser](https://iliya-valizadeh.github.io/retail-search-ranking/?q=drill%20without%20battery). Type "drill without battery" and my model shows drills, while keyword match shows a chainsaw. I trained a small transformer on real shopping searches. It scored 12% better than keyword match on 4,956 searches it had never seen.
 
 ### [Credit risk scorecard](https://github.com/Iliya-Valizadeh/credit-risk-scorecard)
 
@@ -53,7 +57,7 @@ I'm in my third year of Data Science at York University in Toronto (BSc, co-op),
 Last summer I worked as a data science researcher there. I turned a weekly Excel job into a short Python script and built a Tableau dashboard the team still uses.
 
 I'm looking for a Winter 2027 internship, or a Summer 2027 internship or co-op, in data
-science, data engineering or risk. I work in Python, SQL, R, TensorFlow, LightGBM, BigQuery, Airflow,
+science, data engineering or risk. I work in Python, SQL, R, TensorFlow, LightGBM, XGBoost, BigQuery, Airflow,
 Databricks, DuckDB and Tableau.
 
 ## All projects
@@ -67,6 +71,9 @@ and only if that repo's `CLAIMS.md` lists them.
 | Project | What it is | Most interesting finding | Headline number |
 |---|---|---|---|
 | [retail-demand-forecast](https://github.com/Iliya-Valizadeh/retail-demand-forecast) | Forecasts monthly store sales in Canada for every store type and province with full Statistics Canada data. Each forecast is posted before the real number comes out and scored after. Built with BigQuery ML, Dataform SQL and a tested Airflow job. | One shared model beat the plain "same month last year" rule on most series in past data. It lost on home improvement stores, so that forecast still uses the plain rule. | My October 2026 home improvement forecast came within 0.3% of the real number. 2,100 more forecasts for 350 series are posted and waiting for their month |
+| [retail-search-ranking](https://github.com/Iliya-Valizadeh/retail-search-ranking) | Puts the products a shopper means on top. I trained a small transformer on real shopping searches, and it runs inside a web page. | It helps most on searches that say "not" or "without". Keyword match answers "drill without battery" with a chainsaw. | Scored 12% better than keyword match on 4,956 searches it had never seen. [Try it](https://iliya-valizadeh.github.io/retail-search-ranking/?q=drill%20without%20battery) |
+| [promo-uplift](https://github.com/Iliya-Valizadeh/promo-uplift) | Finds the people an ad really changes, from real ad tests on 14 million people. Built with XGBoost. | Picking the likely visitors works about as well as the harder method at this budget. | The right 30% of people brought 96% of the extra visits |
+| [customer-value](https://github.com/Iliya-Valizadeh/customer-value) | Shows an online store which customers will matter most in the next six months, with tested SQL tables. | One line of SQL did as well as a model. The file also counts nine days twice, which makes December 2010 look 53% bigger than it was. | 20% of customers made 76% of the next six months of sales to existing customers |
 | [credit-risk-scorecard](https://github.com/Iliya-Valizadeh/credit-risk-scorecard) | A model that ranks loan applicants by the risk that they miss payments, then turns that score into a probability. It uses the public Home Credit data from Kaggle. | I weighted the rare class, and the raw probabilities came out far too high. A check without the weighting shows it barely moved the ranking, and that model was already calibrated, so the weighting was not needed. Training again without the loan's own interest rate cost very little, so the score does not rest on a price the lender set. Taking gender out of the model narrowed the gap in declines between men and women but did not close it, because other inputs still carry gender. | How well it ranks risky applicants above safe ones ([ROC-AUC](https://github.com/Iliya-Valizadeh/credit-risk-scorecard/blob/main/docs/glossary.md#roc-auc)): 0.802 (interval 0.796 to 0.808) with each person's full loan history, up from 0.790 for version 2 and 0.769 for my first version. One LightGBM without the loan's own rate, payment or length still reaches 0.799 |
 | [nyc-rideshare-congestion](https://github.com/Iliya-Valizadeh/nyc-rideshare-congestion) | Asks whether New York's congestion toll, which began on January 5, 2025, changed Uber and Lyft trips into lower Manhattan, compared with trips into other zones. It runs a tested pipeline over the public NYC TLC trip data. | The same comparison already showed a fall in 2024, before any toll, so trips into the zone were slipping already. Taking that slide out leaves a small fall that the data cannot tell from no change. | Trips into the zone fell 6.7% more than into the comparison zones in 2025, but 5.4% in 2024, with no toll. With that earlier slide taken out, the fall is 1.4% (95% interval 2.7% lower to 0.2% higher) |
 | [bank-filings-rag](https://github.com/Iliya-Valizadeh/bank-filings-rag) | Answers questions about the annual reports of RBC, TD and BMO and shows the page behind each answer. | It was never fooled by a lookalike question. The year, the measure and the division all have to match before it calls an answer checked. | It finds the right page in its top five for 84% of 131 test questions, up from 61%. I also ran 126 lookalike questions and none got a wrong checked answer. A script checked every question against the reports, and I checked 12 by hand |
@@ -78,7 +85,6 @@ and only if that repo's `CLAIMS.md` lists them.
 
 ### Newer work
 
-- [retail-search-ranking](https://github.com/Iliya-Valizadeh/retail-search-ranking): ranks products for real shopping queries with keyword match, sentence embeddings and a LightGBM ranker, then sorts the queries it gets wrong by cause. Negation such as "laptop not chromebook" is the biggest group.
 - [ab-testing-toolkit](https://github.com/Iliya-Valizadeh/ab-testing-toolkit): small tested tools for reading A/B tests, then a real retail email experiment read end to end, with a holdout check for customers the email was not aimed at.
 - The third version of [credit-risk-scorecard](https://github.com/Iliya-Valizadeh/credit-risk-scorecard): it reads each person's full loan history. I committed my choice of model to git before I scored the test part. It also has a quick check that tells me in seconds if a new group of features is worth keeping.
 - [sba-loan-losses](https://github.com/Iliya-Valizadeh/sba-loan-losses): how much a bank should set aside for US small business loans under IFRS 9 and CECL, tested on ten years the model never saw. It ranks the loans well and sets aside too much, and the page shows both. It also runs the Fed's 2026 recession on them, with the three versions that failed first. A Tableau dashboard shows which loans lose the most.
