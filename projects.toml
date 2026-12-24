@@ -70,6 +70,106 @@ row = "Public record for 350 series: forecasts, series, scored so far"
 decimals = 0
 
 [[project]]
+repo = "retail-search-ranking"
+metrics_file = "reports/headline.json"
+what = """
+Puts the products a shopper means on top. I trained a small transformer on real shopping
+searches, and it runs inside a web page.
+"""
+finding = """
+It helps most on searches that say "not" or "without". Keyword match answers "drill without
+battery" with a chainsaw.
+"""
+headline = """
+Scored {{ search.better }} better than keyword match on {{ search.queries }} searches it had never seen.
+[Try it](https://iliya-valizadeh.github.io/retail-search-ranking/?q=drill%20without%20battery)
+"""
+
+[[project.number]]
+id = "search.better"
+path = "better_than_keywords"
+row = "Score against keyword match, shown on my other pages"
+decimals = 0
+percent = true
+
+[[project.number]]
+id = "search.queries"
+path = "closed_test_searches"
+row = "Closed test searches, shown on my other pages"
+decimals = 0
+thousands = true
+
+[[project]]
+repo = "promo-uplift"
+metrics_file = "reports/headline.json"
+what = """
+Finds the people an ad really changes, from real ad tests on {{ promo.millions }} million people. Built with
+XGBoost.
+"""
+finding = """
+Picking the likely visitors works about as well as the harder method at this budget.
+"""
+headline = """
+The right {{ promo.people }} of people brought {{ promo.visits }} of the extra visits
+"""
+
+[[project.number]]
+id = "promo.people"
+path = "share_of_people"
+row = "Share of people the ads are aimed at"
+decimals = 0
+percent = true
+
+[[project.number]]
+id = "promo.visits"
+path = "share_of_extra_visits"
+row = "Share of the extra visits they bring"
+decimals = 0
+percent = true
+
+[[project.number]]
+id = "promo.millions"
+path = "million_people_in_data"
+row = "People in the data, in millions"
+decimals = 0
+
+[[project]]
+repo = "customer-value"
+metrics_file = "reports/headline.json"
+what = """
+Shows an online store which customers will matter most in the next six months, with tested SQL
+tables.
+"""
+finding = """
+One line of SQL did as well as a model. The file also counts nine days twice, which makes
+December 2010 look {{ customer.december }} bigger than it was.
+"""
+headline = """
+{{ customer.people }} of customers made {{ customer.sales }} of the next six months of sales to existing customers
+"""
+
+[[project.number]]
+id = "customer.people"
+path = "share_of_customers"
+row = "Share of customers looked after"
+decimals = 0
+percent = true
+
+[[project.number]]
+id = "customer.sales"
+path = "share_of_sales"
+row = "Share of the next six months' sales they made"
+decimals = 0
+percent = true
+
+[[project.number]]
+id = "customer.december"
+path = "december_too_big"
+row = "How much bigger December 2010 looks with the doubled days"
+decimals = 0
+percent = true
+
+[[project]]
 repo = "credit-risk-scorecard"
 metrics_file = "reports/metrics.json"
 what = """

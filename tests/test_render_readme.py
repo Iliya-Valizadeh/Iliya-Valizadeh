@@ -241,6 +241,9 @@ def test_render_matches_committed_readme() -> None:
         "household-credit-stress": "06635bc8c5bec1d7ddd4996369fd11fef620f69a",
         "pillar3-pd-backtest": "46884be0dbb3d61700f89510f717cfbf1dde3719",
         "loan-vintage-monitor": "aac310ad0f26dd2233fcc68b1e3f7374150faaac",
+        "retail-search-ranking": "0ebe335afed491e03fca97f831b4a4579ab9eaf8",
+        "promo-uplift": "ef5b802ed77686da6343c2d7ae010ebd27814ab0",
+        "customer-value": "a4ba6bbb42e71d1440e6073afd0c3680b32c32aa",
     }
 
 
