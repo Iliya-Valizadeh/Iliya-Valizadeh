@@ -1,14 +1,14 @@
 {
-  "bank-filings-rag": "361d9d4a1bfe8b1f3fa25c84f013b86f43a63181",
-  "bank-var-backtest": "c38c4a14728c0568bbf21b0889cfab62ca0c1a21",
+  "bank-filings-rag": "0511fea479e8154bbde30959766c8a77c5c1b865",
+  "bank-var-backtest": "d83764ae1978e6dd03b8e7208f5e3f04c5cbd075",
   "credit-risk-scorecard": "6332bd8d44c638781b88eeb4ad8c660516bc9a02",
   "customer-value": "a4ba6bbb42e71d1440e6073afd0c3680b32c32aa",
   "household-credit-stress": "06635bc8c5bec1d7ddd4996369fd11fef620f69a",
   "loan-vintage-monitor": "aac310ad0f26dd2233fcc68b1e3f7374150faaac",
   "nyc-rideshare-congestion": "0d1c972e3aaaac686952f9106c6e07a99b14e937",
   "pillar3-pd-backtest": "1861d97c45deab658515ea0a1f2f5e8d5ca933fe",
-  "promo-uplift": "f525413f1a03f96842f1b3f766b7d5f4a544e966",
-  "retail-demand-forecast": "0df952bac97b9dabebbd88b5c7e396bcc0d34abc",
+  "promo-uplift": "c6e7768e1aa02f911e401c198194d018e56f5293",
+  "retail-demand-forecast": "25651b6ff5c158d6fcb93571db02741807d6c2aa",
   "retail-search-ranking": "0ebe335afed491e03fca97f831b4a4579ab9eaf8",
   "second-look": "09792d4eb2516ff41600fc732f569edcba776729"
 }
